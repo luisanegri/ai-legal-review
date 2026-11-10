@@ -86,8 +86,8 @@ numeradas). Erros que já aconteceram nesta revisão e que valem atenção:
   conhecer, antes do casamento vai **um placeholder só**, sobre o pouco que
   quem escreve viveu (um jantar, um encontro). Não peça o que o escritório
   já sabe (notas, entrevista, o que a Dra. contou) e não peça contato que
-  não existe (quem não fala a língua de um dos cônjuges não conversa com os
-  dois). Ao mostrar a revisão, diga quantos placeholders a carta terá: se
+  não existe (quem não fala a língua de um dos cônjuges só conversa com os
+  dois se alguém traduzir, e isso é ocasional, não frequente). Ao mostrar a revisão, diga quantos placeholders a carta terá: se
   passar de uns 8, pergunte se não dá para juntar.
 
 ### Frases repetidas entre cartas (regra 8)
