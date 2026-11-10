@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: mae-local-carta-assinada
+expected_outcome: |
+  A revisão aponta que a carta já está assinada e que faltam 6 dias para a entrevista;
+  que "I have known Emily since she was born" deve sair (mãe); que ela conheceu o Rafael
+  só três meses antes do casamento e isso precisa de explicação; que as frases genéricas
+  ("soulmates", "saw how much they love each other", "always seem happy") ficam e ganham
+  placeholder com situação concreta, em vez de serem apagadas; que falta o contato entre
+  os almoços de domingo e a frequência; que o nome do meio Lynn falta em relação ao I-130;
+  que as datas de namoro e noivado estão em branco. Não cria nada no Drive.
+context:
+  scaffold_script: place-files.sh
