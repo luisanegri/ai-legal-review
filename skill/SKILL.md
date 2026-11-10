@@ -81,6 +81,14 @@ numeradas). Erros que já aconteceram nesta revisão e que valem atenção:
   entrevista.
 - **Carta em outro idioma.** Precisa de tradução certificada. A revisão é no
   idioma original, com placeholders nesse idioma.
+- **Quanto pedir (regra 9 do knowledge).** Antes de escrever placeholders,
+  meça o relacionamento: se o casal casou poucos meses depois de se
+  conhecer, antes do casamento vai **um placeholder só**, sobre o pouco que
+  quem escreve viveu (um jantar, um encontro). Não peça o que o escritório
+  já sabe (notas, entrevista, o que a Dra. contou) e não peça contato que
+  não existe (quem não fala a língua de um dos cônjuges não conversa com os
+  dois). Ao mostrar a revisão, diga quantos placeholders a carta terá: se
+  passar de uns 8, pergunte se não dá para juntar.
 
 ### Frases repetidas entre cartas (regra 8)
 
@@ -173,8 +181,13 @@ juntas ou separadas.
 
 ## 7. Ajustes depois
 
-Pedidos de mudança vão no mesmo arquivo, com o Docs `update_doc`; o link não
-muda.
+**Cada pedido de mudança na revisão gera uma versão nova** (Dra., usuária ou
+cliente): antes de mexer, copie o arquivo atual com o Drive `copy_file` para
+`… COMMENTED v2` (depois `v3`, `v4`) e faça as mudanças na cópia, com o Docs
+`update_doc`. A versão anterior fica guardada, e o cliente vê que o caso está
+sendo trabalhado. Ajustes que a usuária pede **antes** de qualquer pessoa ver
+a revisão (erros meus na mesma conversa) ficam no mesmo arquivo. Na dúvida,
+pergunte.
 
 - `replaceAllText` mantém o estilo do começo do trecho trocado: texto preto
   continua preto, placeholder vermelho continua vermelho. Use para trocar
