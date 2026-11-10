@@ -12,6 +12,8 @@ seguindo as regras de `~/private/knowledge/cartas-de-suporte.md`.
   problema, sem dados de cliente), `testes.csv` (histórico dos testes) e
   `relatorio.py`.
 - `workspace/`: resultados das rodadas de teste. Fica fora do git.
+- `metricas/lembrete-testes.sh`: hook do Claude Code. Quando a skill ou as
+  regras no knowledge mudam, o Claude roda os testes antes de terminar.
 
 ## Ver as estatísticas
 
