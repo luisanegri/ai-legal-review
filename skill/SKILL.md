@@ -90,6 +90,26 @@ numeradas). Erros que já aconteceram nesta revisão e que valem atenção:
   dois se alguém traduzir, e isso é ocasional, não frequente). Ao mostrar a revisão, diga quantos placeholders a carta terá: se
   passar de uns 8, pergunte se não dá para juntar.
 
+### Todo evento com data
+
+Cada viagem, festa, visita ou encontro que a carta cita precisa de **mês e
+ano** (e lugar), não só os do período de distância. Sem data, o oficial não
+consegue ligar o fato às fotos e reservas, e a pergunta "quando foi isso?" é
+a primeira que alguém faz ao ler (aconteceu com uma viagem a Sedona citada
+sem data).
+
+Para cada evento sem data:
+
+1. Procure a data nas outras provas: legendas do Photographic Evidence
+   (leia só as legendas: `textutil -convert txt` e `grep` pelo lugar), notas,
+   reservas, as outras cartas.
+2. Confira se a data **cabe na data da carta**: uma carta datada de agosto não
+   pode contar uma viagem que as fotos mostram em outubro. Se não cabe, aponte
+   como contradição.
+3. Sugira a data como placeholder curto, com o que achou como exemplo
+   ("[CONFIRM_MONTH_AND_YEAR — e.g., in October 2026]"). Se a usuária
+   confirmar que é aquela, pode virar texto direto.
+
 ### Inglês natural (Dra., 11/11/2026)
 
 O oficial lê a carta em inglês, e uma frase que não soa natural chama a
@@ -258,7 +278,7 @@ Testes com dados inventados não entram no registro.
   `frase-generica`, `tempo`, `quem-apresentou`, `marcos`, `contato`,
   `frase-repetida`, `parente-desde-nascimento`, `nome`, `dados-basicos`,
   `contradicao`, `linha-do-tempo`, `irrelevante`, `assinatura-prazo`,
-  `acao-errada`, `naturalidade`, `outro`.
+  `acao-errada`, `evento-sem-data`, `naturalidade`, `outro`.
 
 - **Durante a conversa**, atualize a mesma linha:
   - a usuária seguiu a sugestão → `aceito`; discordou → `rejeitado`;

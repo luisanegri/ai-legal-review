@@ -39,6 +39,7 @@ REGRAS = {
     "irrelevante": "Frase que não fala do casal",
     "assinatura-prazo": "Carta já assinada, prazo, tradução",
     "acao-errada": "Ação errada na revisão (ex.: apagar frase da pessoa)",
+    "evento-sem-data": "Viagem ou evento citado sem mês e ano",
     "naturalidade": "Frase que não soa natural (inglês ou português)",
     "outro": "Outro",
 }

@@ -5,3 +5,4 @@ data,rodada,com_skill,sem_skill,nota
 2026-11-10,iteration-4,100%,79%,conversa com tradução é ocasional
 2026-11-11,iteration-5,100%,79%,nomes por fase; um arquivo só por carta; retorno do cliente
 2026-11-11,iteration-6,100%,74%,inglês natural + 4º caso (retorno do cliente)
+2026-11-11,iteration-7,100%,74%,todo evento com data (e data da carta x data do evento)
