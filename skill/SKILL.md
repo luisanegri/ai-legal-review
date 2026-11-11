@@ -53,10 +53,26 @@ tem a tabela completa; na prática, no MyCase:
 | **Form I-130** (Forms Submitted) | Nome completo dos dois, data e cidade do casamento, histórico de endereços, **pais da peticionária** |
 | **Form I-130A** | **Pais do beneficiário** (a mãe aparece com o nome de solteira) |
 | **As outras cartas do caso** | Mesmo fato contado igual; frases repetidas |
-| Photographic Evidence (legendas) | Datas e lugares; leia só se a usuária quiser |
+| **Photographic Evidence** (legendas, mesmo o draft) | Data, lugar e **quem aparece** em cada foto |
 
 Um campo vazio no Important Dates é informação: se a data em que se conheceram
 ou começaram a namorar está em branco, diga isso e peça ao casal.
+
+**As fotos são obrigatórias, em toda revisão.** O oficial vê as fotos junto com
+as cartas, e qualquer fato que não bate precisa ser achado antes. O arquivo é
+grande (imagens), mas só as legendas importam:
+`textutil -convert txt -stdout <arquivo.docx> | grep -E "^Photo"`. Para cada
+fato da carta (evento, viagem, data, lugar, quem estava), procure a legenda
+correspondente e confira:
+
+- **quem aparece**: "eu cuidei dos cachorros enquanto eles foram à
+  Disneyland" contra uma foto "with her mom at Disneyland" é contradição;
+- **data e lugar**: mês e cidade iguais;
+- **ano da legenda**: legenda com ano impossível (festa de 2025 datada 2026)
+  é erro da legenda, a corrigir antes de ir para a USCIS.
+
+Fato sem foto não é problema (nem tudo tem registro). Relate na revisão o que
+bate, o que contradiz e as legendas com erro.
 
 Os formulários costumam estar em PDF de várias páginas: leia só as páginas com
 nomes, casamento e pais (no I-130, páginas 1 a 6; no I-130A, 1 e 2).
