@@ -90,6 +90,31 @@ numeradas). Erros que já aconteceram nesta revisão e que valem atenção:
   dois se alguém traduzir, e isso é ocasional, não frequente). Ao mostrar a revisão, diga quantos placeholders a carta terá: se
   passar de uns 8, pergunte se não dá para juntar.
 
+### Inglês natural (Dra., 11/11/2026)
+
+O oficial lê a carta em inglês, e uma frase que não soa natural chama a
+atenção tanto quanto um erro de data. Leia frase por frase perguntando "um
+americano escreveria assim?". Procure em especial:
+
+- palavra repetida na mesma frase ("João asked… for our blessing **for João**
+  to marry Ana");
+- expressão traduzida ao pé da letra ou estranha ("travelling **for a lot of**
+  November", "looked **at us in our eyes**", "**admired** our foods",
+  "exchang**ing** of vows");
+- tempo verbal trocado ("to see if they **are**" num relato do passado;
+  "**Since** their marriage, they **come** over" pede "have come");
+- construções que um nativo evita ("as good **of** a match", "**if**" no
+  lugar de "whether", "piggy back").
+
+Mude o mínimo para soar natural, mantendo as palavras e o tom de quem
+escreveu. Mostre cada mudança numa tabela "como está → sugestão" e diga
+**quem escreveu o trecho** (quem assina ou a revisão): a usuária precisa saber
+quando o erro foi nosso. Vale para cartas em português também (frase que um
+brasileiro não diria), lembrando que elas ainda serão traduzidas.
+
+Faça essa leitura sempre, e com mais cuidado quando o cliente devolve a carta
+preenchida: o texto novo é todo dele e ainda não passou por ninguém.
+
 ### Frases repetidas entre cartas (regra 8)
 
 É o erro que mais escapa, porque ninguém repara frase por frase. Faça a
@@ -233,7 +258,7 @@ Testes com dados inventados não entram no registro.
   `frase-generica`, `tempo`, `quem-apresentou`, `marcos`, `contato`,
   `frase-repetida`, `parente-desde-nascimento`, `nome`, `dados-basicos`,
   `contradicao`, `linha-do-tempo`, `irrelevante`, `assinatura-prazo`,
-  `acao-errada`, `outro`.
+  `acao-errada`, `naturalidade`, `outro`.
 
 - **Durante a conversa**, atualize a mesma linha:
   - a usuária seguiu a sugestão → `aceito`; discordou → `rejeitado`;
