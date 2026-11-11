@@ -205,7 +205,7 @@ pergunte.
 ## 8. Registrar o resultado
 
 Cada revisão real vira uma linha em
-`~/private/cartas-de-suporte/metricas/revisoes.jsonl`, para medir ao longo
+`~/private/legal/skills/support-letters/metricas/revisoes.jsonl`, para medir ao longo
 do tempo onde a skill acerta e onde falha. Só entram tipos de problema e
 números: **nada de nome, data de nascimento, endereço ou trecho da carta**.
 Testes com dados inventados não entram no registro.
@@ -236,7 +236,7 @@ Testes com dados inventados não entram no registro.
   ficou `pendente`, pergunte uma vez, com botões, se a Dra. pediu alguma
   mudança depois.
 
-- Para ver as estatísticas: `python3 ~/private/cartas-de-suporte/metricas/relatorio.py`.
+- Para ver as estatísticas: `python3 ~/private/legal/skills/support-letters/metricas/relatorio.py`.
 
 ## 9. Fechar
 
