@@ -182,12 +182,22 @@ juntas ou separadas.
 ## 7. Ajustes depois
 
 **Cada pedido de mudança na revisão gera uma versão nova** (Dra., usuária ou
-cliente): antes de mexer, copie o arquivo atual com o Drive `copy_file` para
-`… COMMENTED v2` (depois `v3`, `v4`) e faça as mudanças na cópia, com o Docs
-`update_doc`. A versão anterior fica guardada, e o cliente vê que o caso está
-sendo trabalhado. Ajustes que a usuária pede **antes** de qualquer pessoa ver
-a revisão (erros meus na mesma conversa) ficam no mesmo arquivo. Na dúvida,
-pergunte.
+cliente). A usuária prefere manter **um arquivo só por carta**: faça as
+mudanças no mesmo Google Doc, com o Docs `update_doc`, e renomeie com o Drive
+`update_file` para a versão seguinte. O histórico de versões do Google Docs
+guarda as anteriores, e o link não muda. O nome segue a fase (tabela "Nome
+dos arquivos" do knowledge):
+
+- carta ainda com campos para completar: `COMMENTED`, `COMMENTED v2`…;
+- carta que o cliente devolveu preenchida (costuma chegar como .docx em
+  `~/Downloads`, com "(Client return)" no nome): leia com `textutil`, revise
+  como no passo 3, e, depois do sim da usuária, troque o corpo do mesmo Doc
+  pelo texto devolvido com os ajustes e renomeie para `REVISED v<próximo
+  número>`;
+- versão aprovada pela Dra.: `FINAL`.
+
+Ajustes que a usuária pede **antes** de qualquer pessoa ver a revisão (erros
+meus na mesma conversa) não mudam o número. Na dúvida, pergunte.
 
 - `replaceAllText` mantém o estilo do começo do trecho trocado: texto preto
   continua preto, placeholder vermelho continua vermelho. Use para trocar
