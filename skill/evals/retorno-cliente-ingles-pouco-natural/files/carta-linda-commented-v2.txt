@@ -1,8 +1,0 @@
-(versão COMMENTED v2 enviada ao cliente; campos em vermelho entre colchetes)
-My name is Linda Marie Bennett, and I live at 45 Harbor Lane, Portland, OR 97201. I was born in Salem, Oregon, on July 3, 1960, and I am a U.S. citizen. I am Claire's aunt.
-I first met Mateus in June 2025, at a barbecue at my sister's house. [DESCRIBE_THAT_BARBECUE — e.g., what you talked about and what you noticed about the two of them]
-I attended their wedding on September 13, 2025, in Portland, Oregon. [DESCRIBE_ONE_MOMENT_FROM_THE_WEDDING]
-[DESCRIBE_HOW_OFTEN_YOU_SEE_THEM_NOW_AND_ONE_RECENT_SITUATION]
-[DESCRIBE_HOW_YOU_KEEP_IN_TOUCH_AND_HOW_OFTEN]
-For any further information, I can be reached at (503) 555-0188 or at linda.bennett@example.com.
-I declare under penalty of perjury under the laws of the United States of America that the foregoing is true and correct.

@@ -1,31 +1,33 @@
-# Revisar carta de suporte
+# Support letters
 
-Skill do Claude Code que revisa Letters of Support em casos de casamento,
-seguindo as regras de `~/private/knowledge/cartas-de-suporte.md`.
+Claude Code skill `revisar-carta-de-suporte`: reviews Letters of Support in
+marriage cases, following the rules in
+`~/private/knowledge/cartas-de-suporte.md` (Portuguese, separate repo).
 
-## Pastas
+## Folders
 
-- `skill/`: a skill. `SKILL.md` tem o passo a passo; as regras ficam no
-  knowledge. Instalada por link: `~/.claude/skills/revisar-carta-de-suporte -> skill/`.
-- `skill/evals/`: 3 testes com dados **inventados** e os critérios de cada um.
-- `metricas/`: `revisoes.jsonl` (uma linha por revisão real, só tipos de
-  problema, sem dados de cliente), `testes.csv` (histórico dos testes) e
-  `relatorio.py`.
-- `workspace/`: resultados das rodadas de teste. Fica fora do git.
-- `metricas/lembrete-testes.sh`: hook do Claude Code. Quando a skill ou as
-  regras no knowledge mudam, o Claude roda os testes antes de terminar.
+- `skill/`: the skill. `SKILL.md` has the steps; the rules live in the
+  knowledge. Installed with a symlink:
+  `~/.claude/skills/revisar-carta-de-suporte -> skill/`.
+- `tests/`: 4 cases with **made-up** data, in the shared format
+  (`prompt.md`, `files/`, `checks.md`; see the repo README).
+- `metrics/`: `reviews.jsonl` (one line per real review, problem types only,
+  no client data), `tests.csv` (test run history) and `report.py`.
+- `metrics/test-reminder.sh`: Claude Code hook. When the skill or its rules in
+  the knowledge change, Claude runs the tests before finishing.
+- `workspace/`: test run output. Not tracked.
 
-## Ver as estatísticas
-
-```
-python3 metricas/relatorio.py
-```
-
-## Depois de mudar a skill
-
-Rodar os 3 testes de novo (pedir ao Claude: "roda os testes da skill de
-cartas"), e registrar a rodada:
+## See the statistics
 
 ```
-python3 metricas/relatorio.py --testes "o que mudou"
+python3 metrics/report.py
+```
+
+## After changing the skill
+
+Run the 4 tests again (ask Claude: "run the support-letters tests") and log
+the run:
+
+```
+python3 metrics/report.py --log-run iteration-N <with_skill> <without_skill> "what changed"
 ```
