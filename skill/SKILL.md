@@ -1,316 +1,333 @@
 ---
 name: revisar-carta-de-suporte
-description: Revisa Letters of Support (cartas de suporte ou de apoio de parentes e amigos) em casos de casamento (I-130, AOS, entrevista) seguindo as regras da Dra. no knowledge do escritório, cruza datas e nomes com as notas e os formulários do MyCase e com as outras cartas do caso, e prepara a versão COMMENTED no Google Drive com placeholders em vermelho e o rascunho do e-mail ao cliente. Use sempre que alguém pedir para ler, revisar, conferir ou melhorar uma Letter of Support, carta de suporte, carta de apoio ou affidavit de amigo ou parente de um casal, mesmo sem dizer "skill" ou "knowledge". Exemplos: "revisa a carta da mãe da Ana no caso Silva", "leia a Letter of Support from Marta Costa no MyCase", "vamos para a próxima carta", "essa carta está boa para mandar?".
+description: Reviews Letters of Support (support letters from relatives and friends) in marriage cases (I-130, AOS, interview) following the attorney's rules in the firm's knowledge, cross-checks dates and names with the MyCase notes and forms and with the case's other letters, and prepares the COMMENTED version in Google Drive with red placeholders and the draft email to the client. Use whenever someone asks to read, review, check or improve a Letter of Support, carta de suporte, carta de apoio or affidavit from a friend or relative of a couple, even without saying "skill" or "knowledge". Examples: "revisa a carta da mãe da Ana no caso Silva", "leia a Letter of Support from Marta Costa no MyCase", "vamos para a próxima carta", "essa carta está boa para mandar?", "can you check this support letter?".
 ---
 
-# Revisar carta de suporte
+# Review a support letter
 
-Uma carta de suporte é a carta de um parente ou amigo dizendo que o casamento é
-verdadeiro. O oficial da USCIS lê a carta junto com fotos, formulários e as
-outras cartas, então uma data errada ou uma frase genérica enfraquece o pacote
-todo. A revisão tem dois lados: deixar a carta concreta (situações vividas por
-quem escreve) e garantir que nada nela contradiz o resto do processo.
+A support letter is a letter from a relative or friend saying the marriage is
+real. The USCIS officer reads it together with photos, forms and the other
+letters, so a wrong date or a generic sentence weakens the whole package. The
+review has two sides: making the letter concrete (situations the writer lived
+through) and making sure nothing in it contradicts the rest of the case.
 
-Quem usa é uma assistente nova na área de imigração. Explique termos com
-palavras simples, uma coisa de cada vez, e mostre de onde veio cada dado para
-ela conferir. A Dra. lê com pressa: o que for para ela vai curto, com a ação
-primeiro.
+The user is an assistant who is new to immigration. Explain terms in plain
+words, one thing at a time, and show where each fact came from so she can
+check it. The attorney (the Dra.) reads in a hurry: anything for her is short,
+with the action first.
 
-## 0. Ler as regras
+**Language.** Talk to the user in the language she writes in (Portuguese or
+English). The letter keeps the writer's language: placeholders and suggested
+wording go in the language of the letter. The client email follows the
+language the firm uses with that client.
 
-Leia `~/private/knowledge/cartas-de-suporte.md` inteiro antes de tudo. É
-a fonte das regras da Dra. (frases concretas, nunca sugerir que o casal mora
-fora dos EUA, marcos, contato atual, nenhuma frase igual entre as cartas, nome
-dos arquivos, placeholders). Esta skill diz **como** fazer a revisão; o
-knowledge diz **o que** é certo. Se os dois parecerem discordar, vale o
-knowledge, e avise a usuária da diferença.
+## 0. Read the rules
 
-## 1. Achar a carta e o caso
+Read `~/private/knowledge/cartas-de-suporte.md` in full before anything
+else. It is the source of the attorney's rules (concrete sentences, never
+suggest the couple lives outside the US, milestones, current contact, no
+sentence shared between letters, file names, placeholders). It is in
+Portuguese. This skill says **how** to do the review; the knowledge says
+**what** is right. If the two seem to disagree, the knowledge wins, and tell
+the user about the difference.
 
-- **No MyCase:** `list_cases` com `search_starts_with` (o nome do cliente ou o
-  sobrenome), depois `list_case_documents`. Pode haver casos antigos do mesmo
-  cliente: escolha o aberto que é de casamento ou entrevista, e confirme se
-  houver dúvida.
-- **Texto do documento:** o plano do escritório não tem extração de texto, então
-  `get_document_text` falha. Use `download_document`, baixe a URL com `curl`
-  para uma pasta nova no scratchpad (a URL expira em 5 minutos, baixe logo) e
-  leia o PDF com Read. Um .docx sai com `textutil -convert txt -stdout`.
-- Se a usuária colar a carta ou der um arquivo, use isso e pule o MyCase para a
-  carta, mas ainda busque o contexto do passo 2 se o caso estiver no MyCase.
+## 1. Find the letter and the case
 
-Arquivos de cliente ficam só no scratchpad. Nada de dado de cliente em
-repositório, knowledge ou memória.
+- **In MyCase:** `list_cases` with `search_starts_with` (the client's name or
+  family name), then `list_case_documents`. The same client may have older
+  cases: pick the open one that is about the marriage or the interview, and
+  confirm if in doubt.
+- **Document text:** the firm's plan has no text extraction, so
+  `get_document_text` fails. Use `download_document`, fetch the URL with `curl`
+  into a new folder in the scratchpad (the URL expires in 5 minutes, fetch it
+  right away) and read the PDF with Read. A .docx comes out with
+  `textutil -convert txt -stdout`.
+- If the user pastes the letter or gives a file, use that and skip MyCase for
+  the letter, but still gather the context in step 2 if the case is in MyCase.
 
-## 2. Juntar o que vai ser cruzado
+Client files stay only in the scratchpad. No client data in a repository, the
+knowledge or memory.
 
-Antes de opinar, leia as fontes que dizem o que é verdade no caso. O knowledge
-tem a tabela completa; na prática, no MyCase:
+## 2. Gather what will be cross-checked
 
-| Fonte | Para quê |
+Before giving an opinion, read the sources that say what is true in the case.
+The knowledge has the full table; in practice, in MyCase:
+
+| Source | What for |
 |---|---|
-| **Important Dates and Information** (pasta da entrevista) | Datas do casal, endereço, quando foram morar juntos, pontos já levantados |
-| **Notas do caso** (`list_case_notes`) | Eventos (festas, viagens), documentos pedidos (por exemplo, prints de mensagens) |
-| **Form I-130** (Forms Submitted) | Nome completo dos dois, data e cidade do casamento, histórico de endereços, **pais da peticionária** |
-| **Form I-130A** | **Pais do beneficiário** (a mãe aparece com o nome de solteira) |
-| **As outras cartas do caso** | Mesmo fato contado igual; frases repetidas |
-| **Photographic Evidence** (legendas, mesmo o draft) | Data, lugar e **quem aparece** em cada foto |
+| **Important Dates and Information** (interview folder) | The couple's dates, address, when they moved in together, points already raised |
+| **Case notes** (`list_case_notes`) | Events (parties, trips), documents requested (for example, message screenshots) |
+| **Form I-130** (Forms Submitted) | Both full names, wedding date and city, address history, **petitioner's parents** |
+| **Form I-130A** | **Beneficiary's parents** (the mother appears under her maiden name) |
+| **The case's other letters** | The same fact told the same way; repeated sentences |
+| **Photographic Evidence** (captions, even the draft) | Date, place and **who appears** in each photo |
 
-Um campo vazio no Important Dates é informação: se a data em que se conheceram
-ou começaram a namorar está em branco, diga isso e peça ao casal.
+An empty field in Important Dates is information: if the date they met or
+started dating is blank, say so and ask the couple.
 
-**As fotos são obrigatórias, em toda revisão.** O oficial vê as fotos junto com
-as cartas, e qualquer fato que não bate precisa ser achado antes. O arquivo é
-grande (imagens), mas só as legendas importam:
-`textutil -convert txt -stdout <arquivo.docx> | grep -E "^Photo"`. Para cada
-fato da carta (evento, viagem, data, lugar, quem estava), procure a legenda
-correspondente e confira:
+**The photos are required, in every review.** The officer sees the photos
+together with the letters, and any fact that doesn't match must be found
+first. The file is large (images), but only the captions matter:
+`textutil -convert txt -stdout <file.docx> | grep -E "^Photo"`. For each fact
+in the letter (event, trip, date, place, who was there), find the matching
+caption and check:
 
-- **quem aparece**: "eu cuidei dos cachorros enquanto eles foram à
-  Disneyland" contra uma foto "with her mom at Disneyland" é contradição;
-- **data e lugar**: mês e cidade iguais;
-- **ano da legenda**: legenda com ano impossível (festa de 2025 datada 2026)
-  é erro da legenda, a corrigir antes de ir para a USCIS.
+- **who appears**: "I looked after the dogs while they went to Disneyland"
+  against a photo "with her mom at Disneyland" is a contradiction;
+- **date and place**: same month and city;
+- **caption year**: a caption with an impossible year (a 2025 party dated
+  2026) is a caption error, to fix before it goes to USCIS.
 
-Fato sem foto não é problema (nem tudo tem registro). Relate na revisão o que
-bate, o que contradiz e as legendas com erro.
+A fact with no photo is not a problem (not everything gets recorded). In the
+review, report what matches, what contradicts and the captions with errors.
 
-Os formulários costumam estar em PDF de várias páginas: leia só as páginas com
-nomes, casamento e pais (no I-130, páginas 1 a 6; no I-130A, 1 e 2).
+The forms are usually multi-page PDFs: read only the pages with names, the
+marriage and the parents (I-130 pages 1 to 6; I-130A pages 1 and 2).
 
-## 3. Revisar
+## 3. Review
 
-Siga o checklist do knowledge ("Conferir antes de mandar" e as regras
-numeradas). Erros que já aconteceram nesta revisão e que valem atenção:
+Follow the knowledge checklist ("Conferir antes de mandar" and the numbered
+rules). Mistakes that have already happened in this review and deserve
+attention:
 
-- **Linha do tempo.** Some as datas: se quem escreve conheceu o cônjuge dois
-  meses antes do casamento, isso precisa de explicação na carta (há quanto
-  tempo namoravam, por que só conheceu nessa época).
-- **O que era possível.** A pessoa diz que ficou na casa do filho em
-  novembro, mas o casal só foi morar junto em dezembro: nenhum placeholder pode
-  sugerir que moravam juntos. Uma frase como "antes do casamento conheci a
-  família dele" não pode ficar se a família só chegou depois.
-- **Nome de quem assina.** Compare com o I-130 ou I-130A (nome do meio, nome de
-  solteira). Diferença de nome de solteira contra nome de casada não é
-  contradição; nome do meio faltando é algo a confirmar com o documento.
-- **Carta já assinada e data da entrevista.** Se a carta veio assinada,
-  qualquer mudança exige assinar de novo; diga quantos dias faltam para a
-  entrevista.
-- **Carta em outro idioma.** Precisa de tradução certificada. A revisão é no
-  idioma original, com placeholders nesse idioma.
-- **Quanto pedir (regra 9 do knowledge).** Antes de escrever placeholders,
-  meça o relacionamento: se o casal casou poucos meses depois de se
-  conhecer, antes do casamento vai **um placeholder só**, sobre o pouco que
-  quem escreve viveu (um jantar, um encontro). Não peça o que o escritório
-  já sabe (notas, entrevista, o que a Dra. contou) e não peça contato que
-  não existe (quem não fala a língua de um dos cônjuges só conversa com os
-  dois se alguém traduzir, e isso é ocasional, não frequente). Ao mostrar a revisão, diga quantos placeholders a carta terá: se
-  passar de uns 8, pergunte se não dá para juntar.
+- **Timeline.** Add up the dates: if the writer met the spouse two months
+  before the wedding, the letter needs to explain it (how long they had been
+  dating, why they only met then).
+- **What was possible.** The writer says she stayed at her son's home in
+  November, but the couple only moved in together in December: no placeholder
+  may suggest they lived together. A sentence like "before the wedding I met
+  his family" can't stay if the family only arrived later.
+- **Signer's name.** Compare with the I-130 or I-130A (middle name, maiden
+  name). Maiden name vs married name is not a contradiction; a missing middle
+  name is something to confirm with the ID.
+- **Letter already signed and interview date.** If the letter came signed,
+  any change needs a new signature; say how many days are left until the
+  interview.
+- **Letter in another language.** It needs a certified translation. The
+  review is in the original language, with placeholders in that language.
+- **How much to ask for (rule 9 in the knowledge).** Before writing
+  placeholders, size up the relationship: if the couple married a few months
+  after meeting, the part before the wedding gets **a single placeholder**,
+  about the little the writer lived through (a dinner, a meeting). Don't ask
+  for what the firm already knows (notes, interview, what the attorney said)
+  and don't ask for contact that doesn't exist (someone who doesn't speak one
+  spouse's language only talks with both if someone translates, and that is
+  occasional, not frequent). When showing the review, say how many
+  placeholders the letter will have: if it goes over about 8, ask whether
+  some can be merged.
 
-### Todo evento com data
+### Every event with a date
 
-Cada viagem, festa, visita ou encontro que a carta cita precisa de **mês e
-ano** (e lugar), não só os do período de distância. Sem data, o oficial não
-consegue ligar o fato às fotos e reservas, e a pergunta "quando foi isso?" é
-a primeira que alguém faz ao ler (aconteceu com uma viagem a Sedona citada
-sem data).
+Every trip, party, visit or meeting the letter mentions needs **month and
+year** (and place), not only those from the time apart. Without a date, the
+officer can't tie the fact to the photos and bookings, and "when was this?"
+is the first question anyone asks when reading it (it happened with a trip to
+Sedona mentioned without a date).
 
-Para cada evento sem data:
+For each undated event:
 
-1. Procure a data nas outras provas: legendas do Photographic Evidence
-   (leia só as legendas: `textutil -convert txt` e `grep` pelo lugar), notas,
-   reservas, as outras cartas.
-2. Confira se a data **cabe na data da carta**: uma carta datada de agosto não
-   pode contar uma viagem que as fotos mostram em outubro. Se não cabe, aponte
-   como contradição.
-3. Sugira a data como placeholder curto, com o que achou como exemplo
-   ("[CONFIRM_MONTH_AND_YEAR — e.g., in October 2026]"). Se a usuária
-   confirmar que é aquela, pode virar texto direto.
+1. Look for the date in the other evidence: Photographic Evidence captions
+   (read only the captions: `textutil -convert txt` and `grep` for the place),
+   notes, bookings, the other letters.
+2. Check that the date **fits the letter's date**: a letter dated August
+   can't tell of a trip the photos show in October. If it doesn't fit, flag it
+   as a contradiction.
+3. Suggest the date as a short placeholder, with what you found as an example
+   ("[CONFIRM_MONTH_AND_YEAR — e.g., in October 2026]"). If the user confirms
+   it is that one, it can become plain text.
 
-### Inglês natural (Dra., 11/11/2026)
+### Natural English (attorney, 11/11/2026)
 
-O oficial lê a carta em inglês, e uma frase que não soa natural chama a
-atenção tanto quanto um erro de data. Leia frase por frase perguntando "um
-americano escreveria assim?". Procure em especial:
+The officer reads the letter in English, and a sentence that doesn't sound
+natural draws as much attention as a wrong date. Read sentence by sentence,
+asking "would an American write it this way?". Look especially for:
 
-- palavra repetida na mesma frase ("João asked… for our blessing **for João**
-  to marry Ana");
-- expressão traduzida ao pé da letra ou estranha ("travelling **for a lot of**
-  November", "looked **at us in our eyes**", "**admired** our foods",
-  "exchang**ing** of vows");
-- tempo verbal trocado ("to see if they **are**" num relato do passado;
-  "**Since** their marriage, they **come** over" pede "have come");
-- construções que um nativo evita ("as good **of** a match", "**if**" no
-  lugar de "whether", "piggy back").
+- a word repeated in the same sentence ("João asked… for our blessing **for
+  João** to marry Ana");
+- a literal or odd expression ("travelling **for a lot of** November",
+  "looked **at us in our eyes**", "**admired** our foods", "exchang**ing** of
+  vows");
+- a wrong tense ("to see if they **are**" in a past account; "**Since** their
+  marriage, they **come** over" needs "have come");
+- constructions a native speaker avoids ("as good **of** a match", "**if**"
+  instead of "whether", "piggy back").
 
-Mude o mínimo para soar natural, mantendo as palavras e o tom de quem
-escreveu. Mostre cada mudança numa tabela "como está → sugestão" e diga
-**quem escreveu o trecho** (quem assina ou a revisão): a usuária precisa saber
-quando o erro foi nosso. Vale para cartas em português também (frase que um
-brasileiro não diria), lembrando que elas ainda serão traduzidas.
+Change as little as possible to sound natural, keeping the writer's words and
+tone. Show each change in a "as it is → suggestion" table and say **who wrote
+the passage** (the signer or the review): the user needs to know when the
+mistake was ours. This applies to letters in Portuguese too (a sentence a
+Brazilian wouldn't say), keeping in mind they will still be translated.
 
-Faça essa leitura sempre, e com mais cuidado quando o cliente devolve a carta
-preenchida: o texto novo é todo dele e ainda não passou por ninguém.
+Always do this read, and with more care when the client returns the letter
+filled in: the new text is all theirs and nobody has read it yet.
 
-### Frases repetidas entre cartas (regra 8)
+### Sentences repeated across letters (rule 8)
 
-É o erro que mais escapa, porque ninguém repara frase por frase. Faça a
-comparação de forma sistemática, com todas as outras cartas do caso (as
-originais e as versões COMMENTED):
+This is the mistake that slips through most, because nobody checks sentence
+by sentence. Do the comparison systematically, against every other letter in
+the case (the originals and the COMMENTED versions):
 
-1. Quebre a carta em frases. Se ela não está em inglês, traduza cada frase para
-   o inglês do jeito que um tradutor faria, ao pé da letra.
-2. Compare cada frase com cada frase das outras cartas. Procure três coisas:
-   - **mesmas palavras** ("witnessed the love and support");
-   - **mesma estrutura**, mesmo com outras palavras. As frases de "função"
-     são as mais perigosas, porque toda carta tem uma: a apresentação ("I am
-     X's mother and Y's mother-in-law, and I am writing to support their
-     marriage"), o último encontro ("I last saw them in person on…"), o
-     contato ("we keep in touch…"), o fechamento ("I believe they…");
-   - **frases que a revisão acrescentou** em mais de uma carta. Quem revisa
-     tende a usar o mesmo molde em todas.
-3. Liste cada par encontrado com as duas frases lado a lado, a tradução e uma
-   sugestão. Mude de preferência a carta que ainda não foi para o cliente,
-   voltando ao jeito original da pessoa sempre que der.
+1. Split the letter into sentences. If it is not in English, translate each
+   sentence into English the way a translator would, literally.
+2. Compare each sentence with each sentence of the other letters. Look for
+   three things:
+   - **same words** ("witnessed the love and support");
+   - **same structure**, even with other words. The "function" sentences are
+     the most dangerous, because every letter has one: the introduction ("I
+     am X's mother and Y's mother-in-law, and I am writing to support their
+     marriage"), the last meeting ("I last saw them in person on…"), contact
+     ("we keep in touch…"), the closing ("I believe they…");
+   - **sentences the review added** to more than one letter. Reviewers tend
+     to use the same mold in all of them.
+3. List each pair found with the two sentences side by side, the translation
+   and a suggestion. Preferably change the letter that hasn't gone to the
+   client yet, going back to the person's original wording whenever possible.
 
-## 4. Mostrar a revisão e esperar
+## 4. Show the review and wait
 
-Mostre a revisão no chat e espere a usuária antes de criar qualquer arquivo. A
-revisão é o lugar de discutir; o arquivo vai para o cliente.
+Show the review in the chat and wait for the user before creating any file.
+The review is the place to discuss; the file goes to the client.
 
-Formato:
+Format:
 
-1. **Antes de tudo**: o que muda o plano (carta já assinada, prazo da
-   entrevista, idioma).
-2. **O que está certo**: uma lista curta.
-3. **Problemas**, do mais grave ao menos grave, cada um com a regra do
-   knowledge e o trecho da carta entre aspas.
-4. **Placeholders sugeridos**, no idioma de quem escreve.
-5. **Decisões dela**, se houver (por exemplo, incluir o nome de solteira).
+1. **First of all**: what changes the plan (letter already signed, interview
+   deadline, language).
+2. **What is right**: a short list.
+3. **Problems**, from most to least serious, each with the knowledge rule and
+   the letter's passage in quotes.
+4. **Suggested placeholders**, in the writer's language.
+5. **Her decisions**, if any (for example, including the maiden name).
 
-Ao sugerir mudanças, lembre:
+When suggesting changes, remember:
 
-- **A frase sentimental fica.** "Witnessed firsthand the love and
-  commitment" não sai: fica, e o placeholder pedindo a situação vem logo
-  depois. Apagar tira a voz da pessoa e a carta passa a parecer escrita pelo
-  escritório. Sai só o que não fala do casal ou não faz sentido no tempo.
-- **Parente próximo não diz "conheço desde que nasceu".** A relação aparece
-  uma vez e a carta vai direto para quando conheceu o cônjuge.
-- **Contato atual vale também para quem vê o casal toda semana**: jantar de
-  domingo é encontro, não é contato. A carta precisa dizer como se falam entre
-  um encontro e outro e com que frequência.
-- **Fatos das notas ou das fotos entram como exemplo** dentro do placeholder,
-  nunca como resposta pronta.
+- **The sentimental sentence stays.** "Witnessed firsthand the love and
+  commitment" doesn't go: it stays, and the placeholder asking for the
+  situation comes right after. Deleting it takes away the person's voice and
+  the letter starts to look written by the firm. Only what isn't about the
+  couple or doesn't make sense in time goes.
+- **A close relative doesn't say "I've known them since they were born".**
+  The relationship appears once and the letter goes straight to when they met
+  the spouse.
+- **Current contact also applies to someone who sees the couple every week**:
+  a Sunday dinner is a meeting, not contact. The letter needs to say how they
+  talk between meetings and how often.
+- **Facts from the notes or photos go in as examples** inside the
+  placeholder, never as a finished answer.
 
-## 5. Criar a versão COMMENTED no Drive
+## 5. Create the COMMENTED version in Drive
 
-Depois do sim da usuária:
+After the user says yes:
 
-- Crie um Google Doc com o Drive `create_file`, `contentMimeType: "text/html"`.
-  Nome: `Sobrenome, Nome - Letter of Support from <signatário> COMMENTED`. Se
-  já existir COMMENTED do mesmo signatário, a próxima rodada é `COMMENTED v2`,
-  depois `v3`.
-- Times New Roman 12. Texto da pessoa em preto, com as mudanças da revisão.
-  Cada placeholder em `<span style="color:#cc0000"><b>[...]</b></span>`, no
-  idioma de quem escreve, com uma dica do que escrever ("— e.g., …" ou "— por
+- Create a Google Doc with Drive `create_file`, `contentMimeType: "text/html"`.
+  Name: `<Family name>, <Given name> - Letter of Support from <signer>
+  COMMENTED`. If a COMMENTED from the same signer already exists, the next
+  round is `COMMENTED v2`, then `v3`.
+- Times New Roman 12. The person's text in black, with the review's changes.
+  Each placeholder in `<span style="color:#cc0000"><b>[...]</b></span>`, in
+  the writer's language, with a hint of what to write ("— e.g., …" or "— por
   exemplo, …").
-- Data: a de hoje, em texto normal.
-- A conversão de HTML perde o espaço entre parágrafos. Logo depois, leia o doc
-  com o Docs `read_doc` e aplique `updateParagraphStyle` com `spaceBelow` de 12
-  pt no documento todo e 0 nas linhas do endereço (menos a última), com
-  `writeControl.requiredRevisionId` da leitura.
-- Confira com o Drive `read_file_content` (`includeComments: true`).
+- Date: today's, in normal text.
+- The HTML conversion loses the space between paragraphs. Right after, read
+  the doc with Docs `read_doc` and apply `updateParagraphStyle` with
+  `spaceBelow` of 12 pt on the whole document and 0 on the address lines
+  (except the last), with `writeControl.requiredRevisionId` from the read.
+- Check with Drive `read_file_content` (`includeComments: true`).
 
-O Docs precisa estar conectado com a **mesma conta do Drive**, a que é dona do
-arquivo. Se as ferramentas do Docs pedirem autenticação, peça à usuária para
-rodar `/mcp` e entrar em "claude.ai Google Docs".
+Docs must be connected with the **same account as Drive**, the one that owns
+the file. If the Docs tools ask for authentication, ask the user to run `/mcp`
+and sign in to "claude.ai Google Docs".
 
-Não renomeie nem mova arquivos que a usuária já organizou: ela costuma renomear
-e mover a carta depois. Use sempre o ID do arquivo.
+Don't rename or move files the user has already organized: she often renames
+and moves the letter later. Always use the file ID.
 
-## 6. Rascunho do e-mail
+## 6. Draft email
 
-Crie um segundo Google Doc com o rascunho, seguindo "E-mail ao cliente" do
-knowledge: formal (Mr./Ms. + sobrenome), cita o nome exato do arquivo COMMENTED,
-pede para completar os campos em vermelho com as próprias palavras, confirmar o
-nome legal, devolver pelo portal ou por e-mail, e **não assinar ainda**. Se a
-carta é importante (quem apresentou o casal, quem vê o casal sempre), diga
-isso. Se a carta está em outro idioma, avise que vai precisar de tradução
-certificada. Prazo e assinatura ficam como placeholders em vermelho.
+Create a second Google Doc with the draft, following "E-mail ao cliente" in
+the knowledge: formal (Mr./Ms. + family name), names the exact COMMENTED file
+name, asks them to complete the red fields in their own words, confirm the
+legal name, send it back through the portal or by email, and **not sign
+yet**. If the letter is important (the person who introduced the couple,
+someone who sees the couple often), say so. If the letter is in another
+language, say it will need a certified translation. Deadline and signature
+stay as red placeholders.
 
-Não mande nada: a Dra. revisa antes, e é ela quem decide se as cartas vão
-juntas ou separadas.
+Send nothing: the attorney reviews first, and she decides whether the letters
+go together or separately.
 
-## 7. Ajustes depois
+## 7. Later changes
 
-**Cada pedido de mudança na revisão gera uma versão nova** (Dra., usuária ou
-cliente). A usuária prefere manter **um arquivo só por carta**: faça as
-mudanças no mesmo Google Doc, com o Docs `update_doc`, e renomeie com o Drive
-`update_file` para a versão seguinte. O histórico de versões do Google Docs
-guarda as anteriores, e o link não muda. O nome segue a fase (tabela "Nome
-dos arquivos" do knowledge):
+**Every change request on the review creates a new version** (from the
+attorney, the user or the client). The user prefers **one file per letter**:
+make the changes in the same Google Doc with Docs `update_doc`, and rename it
+with Drive `update_file` to the next version. Google Docs version history
+keeps the earlier ones, and the link doesn't change. The name follows the
+phase (table "Nome dos arquivos" in the knowledge):
 
-- carta ainda com campos para completar: `COMMENTED`, `COMMENTED v2`…;
-- carta que o cliente devolveu preenchida (costuma chegar como .docx em
-  `~/Downloads`, com "(Client return)" no nome): leia com `textutil`, revise
-  como no passo 3, e, depois do sim da usuária, troque o corpo do mesmo Doc
-  pelo texto devolvido com os ajustes e renomeie para `REVISED v<próximo
-  número>`;
-- versão aprovada pela Dra.: `FINAL`.
+- letter still with fields to complete: `COMMENTED`, `COMMENTED v2`…;
+- letter the client returned filled in (usually arrives as a .docx in
+  `~/Downloads`, with "(Client return)" in the name): read it with
+  `textutil`, review as in step 3, and, after the user says yes, replace the
+  body of the same Doc with the returned text plus the changes and rename it
+  to `REVISED v<next number>`;
+- version approved by the attorney: `FINAL`.
 
-Ajustes que a usuária pede **antes** de qualquer pessoa ver a revisão (erros
-meus na mesma conversa) não mudam o número. Na dúvida, pergunte.
+Changes the user asks for **before** anyone else has seen the review (my
+mistakes in the same conversation) don't change the number. If in doubt, ask.
 
-- `replaceAllText` mantém o estilo do começo do trecho trocado: texto preto
-  continua preto, placeholder vermelho continua vermelho. Use para trocar
-  dentro de um mesmo estilo; não precisa de `requiredRevisionId`.
-- Para pôr um placeholder vermelho no meio de texto preto: leia o doc
-  (`read_doc`), calcule as posições em UTF-16 (o travessão "—" conta 1), use
-  `insertText` e depois `updateTextStyle` (vermelho e negrito no placeholder,
-  estilo vazio no resto), tudo num lote com `requiredRevisionId` da leitura.
-- A usuária edita o arquivo também. Leia de novo antes de cada lote com
-  posições.
-- Depois de qualquer mudança, releia com o Drive e compare com as outras
-  cartas do caso: frases que **você** acrescentou nas duas cartas são a causa
-  mais comum de repetição.
+- `replaceAllText` keeps the style at the start of the replaced passage:
+  black text stays black, a red placeholder stays red. Use it to replace
+  within one style; it doesn't need `requiredRevisionId`.
+- To put a red placeholder in the middle of black text: read the doc
+  (`read_doc`), compute the UTF-16 positions (the dash "—" counts as 1), use
+  `insertText` and then `updateTextStyle` (red and bold on the placeholder,
+  empty style on the rest), all in one batch with `requiredRevisionId` from
+  the read.
+- The user edits the file too. Read it again before each batch with
+  positions.
+- After any change, re-read with Drive and compare with the case's other
+  letters: sentences **you** added to two letters are the most common cause
+  of repetition.
 
-## 8. Registrar o resultado
+## 8. Log the result
 
-Cada revisão real vira uma linha em
-`~/private/legal/skills/support-letters/metricas/revisoes.jsonl`, para medir ao longo
-do tempo onde a skill acerta e onde falha. Só entram tipos de problema e
-números: **nada de nome, data de nascimento, endereço ou trecho da carta**.
-Testes com dados inventados não entram no registro.
+Every real review becomes one line in
+`~/private/legal/skills/support-letters/metrics/reviews.jsonl`, to
+measure over time where the skill gets it right and where it fails. Only
+problem types and numbers go in: **no name, date of birth, address or passage
+from the letter**. Test runs with made-up data are not logged.
 
-- **Ao mostrar a revisão (passo 4)**, acrescente a linha com cada problema
-  apontado como `"status": "pendente"`. Formato (uma linha JSON):
+- **When showing the review (step 4)**, append the line with each problem
+  flagged as `"status": "pending"`. Format (one JSON line):
 
   ```json
-  {"id": "2026-11-10-a", "data": "2026-11-10", "signatario": "mae-peticionaria", "idioma": "en", "mora_perto": true, "versao_skill": "<hash curto do último commit do repositório da skill>", "achados": [{"regra": "contato", "status": "pendente"}], "perdidos": []}
+  {"id": "2026-11-10-a", "date": "2026-11-10", "signer": "petitioner-mother", "language": "en", "lives_nearby": true, "skill_version": "<short hash of the skill repo's last commit>", "findings": [{"rule": "contact", "status": "pending"}], "missed": []}
   ```
 
-  `signatario` descreve a relação, nunca o nome: `mae-peticionaria`,
-  `mae-beneficiario`, `amiga`, `irmao-peticionaria`... `regra` usa as chaves
-  de `metricas/relatorio.py` (`REGRAS`): `mora-fora`, `distancia`,
-  `frase-generica`, `tempo`, `quem-apresentou`, `marcos`, `contato`,
-  `frase-repetida`, `parente-desde-nascimento`, `nome`, `dados-basicos`,
-  `contradicao`, `linha-do-tempo`, `irrelevante`, `assinatura-prazo`,
-  `acao-errada`, `evento-sem-data`, `naturalidade`, `outro`.
+  `signer` describes the relationship, never the name: `petitioner-mother`,
+  `beneficiary-mother`, `friend`, `petitioner-brother`... `rule` uses the keys
+  in `metrics/report.py` (`RULES`): `lives-abroad`, `distance`,
+  `generic-sentence`, `timing`, `who-introduced`, `milestones`, `contact`,
+  `repeated-sentence`, `relative-since-birth`, `name`, `basic-details`,
+  `contradiction`, `timeline`, `irrelevant`, `signed-deadline`,
+  `wrong-action`, `undated-event`, `naturalness`, `other`. For a returned
+  letter, add `"stage": "client-return"`.
 
-- **Durante a conversa**, atualize a mesma linha:
-  - a usuária seguiu a sugestão → `aceito`; discordou → `rejeitado`;
-  - a usuária ou a Dra. apontou algo que a revisão não viu → acrescente em
-    `perdidos` com `"introduzido": false`;
-  - o problema foi criado pela própria revisão (uma frase que você escreveu,
-    algo que você apagou e não devia) → `"introduzido": true`.
+- **During the conversation**, update the same line:
+  - the user followed the suggestion → `accepted`; disagreed → `rejected`;
+  - the user or the attorney pointed out something the review missed → add it
+    to `missed` with `"introduced": false`;
+  - the problem was created by the review itself (a sentence you wrote,
+    something you deleted that you shouldn't have) → `"introduced": true`.
 
-  Não pergunte item por item: deduza do que ela fez. No fim, se algum achado
-  ficou `pendente`, pergunte uma vez, com botões, se a Dra. pediu alguma
-  mudança depois.
+  Don't ask item by item: infer it from what she did. At the end, if any
+  finding is still `pending`, ask once, with buttons, whether the attorney
+  asked for any change afterwards.
 
-- Para ver as estatísticas: `python3 ~/private/legal/skills/support-letters/metricas/relatorio.py`.
+- To see the statistics:
+  `python3 ~/private/legal/skills/support-letters/metrics/report.py`.
 
-## 9. Fechar
+## 9. Wrap up
 
-Se a revisão ensinou algo que vale para outras cartas, ofereça registrar no
-knowledge (com exemplos inventados, nunca dados do caso) e fazer o commit no
-repositório do knowledge.
+If the review taught something that applies to other letters, offer to add it
+to the knowledge (in Portuguese, with made-up examples, never case data) and
+to commit it to the knowledge repository.

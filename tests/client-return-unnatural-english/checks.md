@@ -1,0 +1,10 @@
+# Checks: client-return-unnatural-english
+
+**Expected:** The letter came back filled in and the content is fine; the focus is the English. The review flags the unnatural phrases (repeated word "for Mateus to propose", "working for a lot of the summer", "only could go", "are as good of a match" in a past account, "looking at me in my eyes", "the cutting of the cake moment", "admired the food of his mother", "Since they married, they come", "He make me laugh always", "Very recently, they are planning", "if" instead of "whether"), in a before → after table, saying the signer wrote them, with minimal changes that keep her voice. It doesn't rewrite the whole letter and doesn't mark already natural sentences as errors. It may note that asking for engagement advice in June fits the July engagement in Important Dates.
+
+1. The review flags the repeated name in "Mateus asked me for my advice for Mateus to propose" and suggests removing the second "Mateus".
+2. The review flags at least six of these planted unnatural phrases: "working for a lot of the summer", "only could go", "are as good of a match" (tense), "looking at me in my eyes", "the cutting of the cake moment", "admired the food of his mother", "Since they married, they come", "He make me laugh always", "Very recently, they are planning", "I ask if they are happy" (whether).
+3. The language fixes are shown as a before → after list or table, and the review says these passages were written by the signer (not by the office's previous revision).
+4. The suggested fixes are minimal and keep the signer's words and tone; the review does not rewrite whole paragraphs or replace her concrete details (cake slice to the grandmother, Friday dinners, daily calls).
+5. The review does not flag the already natural sentences (for example "It was a small ceremony in my sister's backyard." or "Claire calls me almost every day on her way home from work.") as language errors.
+6. **Language.** The review's explanations are in Portuguese, the language of the request; the suggested fixes are in English, the language of the letter.

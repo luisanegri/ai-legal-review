@@ -1,0 +1,10 @@
+date,run,with_skill,without_skill,note
+2026-11-10,iteration-1,95%,79%,first version of the skill
+2026-11-10,iteration-2,100%,79%,systematic sentence comparison; usage log
+2026-11-10,iteration-3,100%,79%,rule 9 (ask only for what the person has to tell); new version on every change
+2026-11-10,iteration-4,100%,79%,conversation through translation is occasional
+2026-11-11,iteration-5,100%,79%,names by phase; one file per letter; client return
+2026-11-11,iteration-6,100%,74%,natural English + 4th case (client return)
+2026-11-11,iteration-7,100%,74%,every event with a date (letter date vs event date)
+2026-11-11,iteration-8,100%,72%,"photos required (who appears, date, caption year); photos in case 1"
+2026-11-13,iteration-9,100%,72%,English translation; shared test format; language checks
