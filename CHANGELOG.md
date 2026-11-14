@@ -1,0 +1,21 @@
+# Changelog: support-letters
+
+Each version is tagged in git (`support-letters-vN`). The live version is whatever is on `main`: Claude Code loads the skill through a symlink.
+To roll back: `git revert` the change on `main`, or check out the previous tag's `skills/support-letters/skill/`.
+
+Full test history: `metrics/tests.csv`.
+
+## v1 (2026-11-13) · live
+
+- **What:** skill text translated to English; answers in the user's language. Tests moved to the shared format, with checks for the answer's language.
+- **Why:** one language and one test format for all the firm's skills (Roadmap, Level 0).
+- **Tests:** 32/32 checks in 4 cases (`workspace/iteration-9`). Baseline without the skill: 72%.
+
+## Before versioning (2026-11-10 to 2026-11-11)
+
+- First version: review against the attorney's rules, cross-check with the case records, COMMENTED version and client email.
+- Ask only for what the person has to tell; a new COMMENTED version on every change.
+- File names by phase (COMMENTED, REVISED, FINAL), one file per letter, client returns.
+- Natural English; every event has a date, checked against the photos and the letter date.
+- Photo captions required in every review.
+- **Tests:** 95% → 100% across iterations 1–8; baseline 79% → 72% as cases got harder.
