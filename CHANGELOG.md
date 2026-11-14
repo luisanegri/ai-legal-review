@@ -3,7 +3,7 @@
 Each version is tagged in git (`support-letters-vN`). The live version is whatever is on `main`: Claude Code loads the skill through a symlink.
 To roll back: `git revert` the change on `main`, or check out the previous tag's `skills/support-letters/skill/`.
 
-Full test history: `metrics/tests.csv`.
+Test history: `metrics/test-history.csv` (repo root); before 2026-11-13, `metrics/legacy/support-letters-tests.csv`.
 
 ## v1 (2026-11-13) · live
 

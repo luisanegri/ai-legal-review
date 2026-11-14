@@ -3,14 +3,13 @@
 
 Reads two files in this folder:
   reviews.jsonl  one line per real review (problem types only, no client data)
-  tests.csv      one line per run of the fixed test cases
+  ../../../metrics/legacy/support-letters-tests.csv  test runs before run-tests (read-only)
 
 Usage:
   python3 report.py
       full report
-  python3 report.py --log-run <run> <with_skill> <without_skill> <note...>
-      appends a test run to the history, e.g.
-      python3 report.py --log-run iteration-9 100% 72% "English translation"
+
+Test runs are now recorded by ./run-tests in metrics/test-history.csv (repo root).
 """
 import csv
 import json
@@ -21,7 +20,7 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REVIEWS = os.path.join(HERE, "reviews.jsonl")
-TESTS = os.path.join(HERE, "tests.csv")
+TESTS = os.path.join(HERE, "..", "..", "..", "metrics", "legacy", "support-letters-tests.csv")
 
 RULES = {
     "lives-abroad": "Rule 1: suggests the couple lives outside the US",
@@ -143,10 +142,7 @@ def log_run(run, with_skill, without_skill, note=""):
 
 if __name__ == "__main__":
     if "--log-run" in sys.argv:
-        i = sys.argv.index("--log-run")
-        a = sys.argv[i + 1:]
-        if len(a) < 3:
-            sys.exit("usage: report.py --log-run <run> <with_skill> <without_skill> <note...>")
-        log_run(a[0], a[1], a[2], " ".join(a[3:]))
+        sys.exit("--log-run is retired: run ./run-tests support-letters from the repo root; "
+                 "results go to metrics/test-history.csv.")
     usage_report(read_reviews())
     tests_report()

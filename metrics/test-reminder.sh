@@ -10,5 +10,5 @@ esac
 cat <<'EOF'
 {"systemMessage": "The support-letters skill changed: the tests will run before finishing.",
  "hookSpecificOutput": {"hookEventName": "PostToolUse",
-  "additionalContext": "The revisar-carta-de-suporte skill (or its rules in knowledge) just changed. Before ending this task, after the last edit: (1) run every case in ~/private/legal/skills/support-letters/tests with the skill, in a new workspace/iteration-N, following 'Tests' in ~/private/legal/README.md; (2) grade each answer against the case's checks.md (rerun the no-skill baseline only if a case or its checks changed); (3) log it with `python3 ~/private/legal/skills/support-letters/metrics/report.py --log-run <run> <with_skill> <without_skill> \"<what changed>\"`; (4) show the user the comparison with the previous run. Do this once, at the end, even if there were several edits."}}
+  "additionalContext": "The revisar-carta-de-suporte skill (or its rules in knowledge) just changed. Before ending this task, after the last edit: (1) run `./run-tests support-letters` from ~/private/legal (it records the run in metrics/test-history.csv and fails on a regression); (2) show the user the summary line and any broken checks. Do this once, at the end, even if there were several edits."}}
 EOF

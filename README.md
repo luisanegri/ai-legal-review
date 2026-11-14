@@ -12,7 +12,8 @@ marriage cases, following the rules in
 - `tests/`: 4 cases with **made-up** data, in the shared format
   (`prompt.md`, `files/`, `checks.md`; see the repo README).
 - `metrics/`: `reviews.jsonl` (one line per real review, problem types only,
-  no client data), `tests.csv` (test run history) and `report.py`.
+  no client data) and `report.py`. Test history: `metrics/test-history.csv` at
+  the repo root (runs before 2026-11-13: `metrics/legacy/support-letters-tests.csv`).
 - `metrics/test-reminder.sh`: Claude Code hook. When the skill or its rules in
   the knowledge change, Claude runs the tests before finishing.
 - `workspace/`: test run output. Not tracked.
@@ -25,9 +26,11 @@ python3 metrics/report.py
 
 ## After changing the skill
 
-Run the 4 tests again (ask Claude: "run the support-letters tests") and log
-the run:
+From the repo root:
 
 ```
-python3 metrics/report.py --log-run iteration-N <with_skill> <without_skill> "what changed"
+./run-tests support-letters
 ```
+
+It records the run in `metrics/test-history.csv` and fails if a check that
+passed before now fails.
