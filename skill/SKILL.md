@@ -102,7 +102,9 @@ attention:
   name is something to confirm with the ID.
 - **Letter already signed and interview date.** If the letter came signed,
   any change needs a new signature; say how many days are left until the
-  interview.
+  interview. A letter the client returns with the red fields filled in is
+  **never** signed at that stage (the firm reviews it first, then asks for
+  more or sends it to be signed): don't flag a missing signature there.
 - **Letter in another language.** It needs a certified translation. The
   review is in the original language, with placeholders in that language.
 - **How much to ask for (rule 9 in the knowledge).** Before writing
@@ -115,6 +117,11 @@ attention:
   occasional, not frequent). When showing the review, say how many
   placeholders the letter will have: if it goes over about 8, ask whether
   some can be merged.
+- **A field the signer left unanswered.** On a returned letter, if the
+  signer skipped part of a placeholder (gave the "how" but not the "when"),
+  check the interview date before asking again. With the interview a few
+  days away, don't send the letter back for it: leave the fact without the
+  missing detail and tell the user.
 
 ### Every event with a date
 
@@ -269,6 +276,16 @@ phase (table "Nome dos arquivos" in the knowledge):
   `textutil`, review as in step 3, and, after the user says yes, replace the
   body of the same Doc with the returned text plus the changes and rename it
   to `REVISED v<next number>`;
+
+  **Compare the return with the version that actually went to the client**,
+  not with the Google Doc. The attorney sometimes edits the COMMENTED in Word
+  and sends that file, so the Google Doc can be out of date. Ask the user
+  which file went out if it isn't clear. Comments on the Google Doc are
+  internal and never reach the client: a comment the attorney did not turn
+  into a red field in the version she sent means she decided to keep that
+  sentence. Don't say the signer "didn't answer" it, and don't raise it
+  again. When updating the Doc, edit around the passages that kept a comment
+  instead of replacing them, so the comment stays attached to its text;
 - version approved by the attorney: `FINAL`.
 
 Changes the user asks for **before** anyone else has seen the review (my
