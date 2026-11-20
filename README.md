@@ -1,22 +1,55 @@
 # Support letters
 
 Claude Code skill `revisar-carta-de-suporte`: reviews Letters of Support in
-marriage cases, following the rules in
-`~/private/knowledge/cartas-de-suporte.md` (Portuguese, separate repo).
+marriage cases, following the attorney's rules in
+`skill/references/rules.md` (moved from the knowledge repo on 2026-11-19, so
+the tests cover them).
 
 ## Folders
 
-- `skill/`: the skill. `SKILL.md` has the steps; the rules live in the
-  knowledge. Installed with a symlink:
+- `skill/`: the skill. `SKILL.md` has the steps; `references/rules.md` has
+  the attorney's rules. Installed with a symlink:
   `~/.claude/skills/revisar-carta-de-suporte -> skill/`.
-- `tests/`: 4 cases with **made-up** data, in the shared format
+- `tests/`: 5 cases with **made-up** data, in the shared format
   (`prompt.md`, `files/`, `checks.md`; see the repo README).
 - `metrics/`: `reviews.jsonl` (one line per real review, problem types only,
   no client data) and `report.py`. Test history: `metrics/test-history.csv` at
   the repo root (runs before 2026-11-13: `metrics/legacy/support-letters-tests.csv`).
-- `metrics/test-reminder.sh`: Claude Code hook. When the skill or its rules in
-  the knowledge change, Claude runs the tests before finishing.
+- `metrics/test-reminder.sh`: Claude Code hook. When `SKILL.md` or the rules
+  change, Claude runs the tests before finishing.
 - `workspace/`: test run output. Not tracked.
+
+## Which rules have a test
+
+Every rule in `skill/references/rules.md` should have at least one check, or it
+can break without anyone noticing. Update this table when a rule or a check
+changes. Cases: **friend** = `friend-who-introduced-consular`, **local** =
+`local-mother-signed-letter`, **mother** = `mother-in-portuguese-repeated-sentences`,
+**short** = `short-relationship-mother-no-english`, **client** =
+`client-return-unnatural-english`.
+
+| Rule | Tested? | Case · check |
+|---|---|---|
+| Minimum elements (birth, contact, declaration) | ✅ | friend 6 |
+| Parent: no "known since birth" | ✅ | local 2, mother 3 |
+| 1. Never say the couple lives abroad | ✅ | friend 2 |
+| 2. Visits after one of them left the US | ✅ | friend 5 |
+| 3. Keep the sentimental sentence, ask for a situation | ✅ | local 4, friend 3 |
+| 4. The sentence makes sense in time | ✅ | friend 3, mother 4 |
+| 5. Who introduced the couple | ✅ | friend 4 |
+| 6. Milestones (dating, engagement, wedding date and city) | ✅ | friend 10, short 5 |
+| 7. Current contact and how often | ✅ | local 5, mother 7 |
+| 8. No sentence repeated across letters (also across languages) | ✅ | mother 5 |
+| 9. Ask only for what the person has to tell | ✅ | short 2, 3, 4 |
+| 10. What they saw, not what they were told | ✅ | friend 8 |
+| 11. Name the places | ✅ | friend 9 |
+| Chronological order | ✅ | short 1 |
+| Cross-check dates with photos and forms | ✅ | local 6, 9, 10; mother 4 |
+| Placeholders in the letter's language; suggestions as examples | ✅ | mother 1, short 6, friend 5 |
+| Keep the signer's words when fixing English | ✅ | client 1–5 |
+| "Letter of Support" in the Subject, never "Affidavit" | ❌ later | — |
+| File names (COMMENTED, REVISED, FINAL) | ❌ later | — |
+| Email to the client | ❌ later | — |
 
 ## See the statistics
 

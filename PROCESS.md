@@ -5,7 +5,7 @@ Draft, 2026-11-15. A one-page map of the process from start to finish, to pick
 Blanks marked `?` are for the user to fill in.
 
 The skill covers step 3 (review) and part of step 4 (later versions). Rules:
-`knowledge/cartas-de-suporte.md`.
+`skill/references/rules.md`.
 
 ## 1. The process
 

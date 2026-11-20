@@ -1,6 +1,6 @@
 ---
 name: revisar-carta-de-suporte
-description: Reviews Letters of Support (support letters from relatives and friends) in marriage cases (I-130, AOS, interview) following the attorney's rules in the firm's knowledge, cross-checks dates and names with the MyCase notes and forms and with the case's other letters, and prepares the COMMENTED version in Google Drive with red placeholders and the draft email to the client. Use whenever someone asks to read, review, check or improve a Letter of Support, carta de suporte, carta de apoio or affidavit from a friend or relative of a couple, even without saying "skill" or "knowledge". Examples: "revisa a carta da mãe da Ana no caso Silva", "leia a Letter of Support from Marta Costa no MyCase", "vamos para a próxima carta", "essa carta está boa para mandar?", "can you check this support letter?".
+description: Reviews Letters of Support (support letters from relatives and friends) in marriage cases (I-130, AOS, interview) following the attorney's rules, cross-checks dates and names with the MyCase notes and forms and with the case's other letters, and prepares the COMMENTED version in Google Drive with red placeholders and the draft email to the client. Use whenever someone asks to read, review, check or improve a Letter of Support, carta de suporte, carta de apoio or affidavit from a friend or relative of a couple, even without saying "skill" or "knowledge". Examples: "revisa a carta da mãe da Ana no caso Silva", "leia a Letter of Support from Marta Costa no MyCase", "vamos para a próxima carta", "essa carta está boa para mandar?", "can you check this support letter?".
 ---
 
 # Review a support letter
@@ -23,13 +23,12 @@ language the firm uses with that client.
 
 ## 0. Read the rules
 
-Read `~/private/knowledge/cartas-de-suporte.md` in full before anything
-else. It is the source of the attorney's rules (concrete sentences, never
-suggest the couple lives outside the US, milestones, current contact, no
-sentence shared between letters, file names, placeholders). It is in
-Portuguese. This skill says **how** to do the review; the knowledge says
-**what** is right. If the two seem to disagree, the knowledge wins, and tell
-the user about the difference.
+Read `references/rules.md` in full before anything else. It holds the
+attorney's rules (concrete sentences, never suggest the couple lives outside
+the US, milestones, current contact, no sentence shared between letters, file
+names, placeholders). This file says **how** to do the review; the rules say
+**what** is right. If the two seem to disagree, the rules win, and tell the
+user about the difference.
 
 ## 1. Find the letter and the case
 
@@ -46,12 +45,12 @@ the user about the difference.
   the letter, but still gather the context in step 2 if the case is in MyCase.
 
 Client files stay only in the scratchpad. No client data in a repository, the
-knowledge or memory.
+rules or memory.
 
 ## 2. Gather what will be cross-checked
 
 Before giving an opinion, read the sources that say what is true in the case.
-The knowledge has the full table; in practice, in MyCase:
+The rules have the full table; in practice, in MyCase:
 
 | Source | What for |
 |---|---|
@@ -86,7 +85,7 @@ marriage and the parents (I-130 pages 1 to 6; I-130A pages 1 and 2).
 
 ## 3. Review
 
-Follow the knowledge checklist ("Conferir antes de mandar" and the numbered
+Follow the rules' checklist ("Check before sending" and the numbered
 rules). Mistakes that have already happened in this review and deserve
 attention:
 
@@ -107,7 +106,7 @@ attention:
   more or sends it to be signed): don't flag a missing signature there.
 - **Letter in another language.** It needs a certified translation. The
   review is in the original language, with placeholders in that language.
-- **How much to ask for (rule 9 in the knowledge).** Before writing
+- **How much to ask for (rule 9 in the rules).** Before writing
   placeholders, size up the relationship: if the couple married a few months
   after meeting, the part before the wedding gets **a single placeholder**,
   about the little the writer lived through (a dinner, a meeting). Don't ask
@@ -200,7 +199,7 @@ Format:
 1. **First of all**: what changes the plan (letter already signed, interview
    deadline, language).
 2. **What is right**: a short list.
-3. **Problems**, from most to least serious, each with the knowledge rule and
+3. **Problems**, from most to least serious, each with its rule number and
    the letter's passage in quotes.
 4. **Suggested placeholders**, in the writer's language.
 5. **Her decisions**, if any (for example, including the maiden name).
@@ -249,8 +248,8 @@ and moves the letter later. Always use the file ID.
 
 ## 6. Draft email
 
-Create a second Google Doc with the draft, following "E-mail ao cliente" in
-the knowledge: formal (Mr./Ms. + family name), names the exact COMMENTED file
+Create a second Google Doc with the draft, following "Email to the client" in
+the rules: formal (Mr./Ms. + family name), names the exact COMMENTED file
 name, asks them to complete the red fields in their own words, confirm the
 legal name, send it back through the portal or by email, and **not sign
 yet**. If the letter is important (the person who introduced the couple,
@@ -268,7 +267,7 @@ attorney, the user or the client). The user prefers **one file per letter**:
 make the changes in the same Google Doc with Docs `update_doc`, and rename it
 with Drive `update_file` to the next version. Google Docs version history
 keeps the earlier ones, and the link doesn't change. The name follows the
-phase (table "Nome dos arquivos" in the knowledge):
+phase (table "File names" in the rules):
 
 - letter still with fields to complete: `COMMENTED`, `COMMENTED v2`…;
 - letter the client returned filled in (usually arrives as a .docx in
@@ -346,5 +345,7 @@ from the letter**. Test runs with made-up data are not logged.
 ## 9. Wrap up
 
 If the review taught something that applies to other letters, offer to add it
-to the knowledge (in Portuguese, with made-up examples, never case data) and
-to commit it to the knowledge repository.
+to `references/rules.md` (in English, with made-up examples, never case data).
+A new rule is a skill change: add a test case or check for it, run
+`./run-tests support-letters` from `~/private/legal`, and commit on a
+branch.
