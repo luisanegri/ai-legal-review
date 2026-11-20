@@ -156,7 +156,9 @@ asking "would an American write it this way?". Look especially for:
 - a wrong tense ("to see if they **are**" in a past account; "**Since** their
   marriage, they **come** over" needs "have come");
 - constructions a native speaker avoids ("as good **of** a match", "**if**"
-  instead of "whether", "piggy back").
+  instead of "whether", "piggy back");
+- long sentences carrying two ideas, or with no clear subject (rule 12):
+  split them, mostly in Portuguese letters that will be translated.
 
 Change as little as possible to sound natural, keeping the writer's words and
 tone. Show each change in a "as it is → suggestion" table and say **who wrote

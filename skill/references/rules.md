@@ -174,6 +174,31 @@ known them" only makes sense for friends and acquaintances.
     goes into the placeholder as an example ("— e.g., Ocean View Fitness, if
     that is the gym").
 
+12. **One idea per sentence** (the Dra., 2026-11-16). Before signing a
+    letter in Portuguese, the Dra. split long sentences joined by commas or
+    "e" into short ones. A letter that will be translated needs clear
+    sentences: the translator follows the sentence structure, and a long one
+    becomes a long, confusing sentence in English. Three things to look for:
+
+    - **Two ideas joined by "e" or a comma.** "Eu queria rever meu filho
+      depois do ocorrido e conhecer a nora" mixes two different reasons:
+      "…rever meu filho depois do ocorrido. Conhecer a nora era muito
+      importante pra mim."
+    - **A sentence that keeps going after its point.** "Ajudei a organizar
+      a festa, duas semanas depois, e eu mesma fiz os doces" → "Ajudei a
+      organizar a festa, duas semanas depois. Eu mesma fiz os doces para a
+      festa."
+    - **A missing subject or object**, where it isn't clear who did what or
+      what it refers to: "disse que era uma pessoa ótima" → "disse que
+      **ela** era uma pessoa ótima"; "fiz a comida" → "fiz a comida **para a
+      festa**".
+
+    Change as little as possible: split, add the missing subject, keep the
+    writer's words and order. This is a style fix, not new content, so it
+    goes in the review's "as it is → suggestion" table (see SKILL.md,
+    "Natural English") and doesn't need a placeholder. It applies to English
+    letters too, but long chains are most common in Portuguese.
+
 **When to cut the generic sentence.** Rule 3 says keep the sentimental
 sentence and ask for the situation. But when preparing the version that goes
 to the client, the Dra. has cut generic sentences that added nothing new
@@ -281,6 +306,8 @@ received and missing helps to see everything together.
   resolved.
 - Nothing suggests the couple lives outside the US.
 - Names and accents the same as the certificate.
+- No long sentence carrying two ideas; every sentence has a clear subject
+  (rule 12).
 - Subject "Letter of Support"; in the text, "this letter", not "this
   affidavit".
 
