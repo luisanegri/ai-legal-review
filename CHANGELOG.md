@@ -10,6 +10,7 @@ Test history: `metrics/test-history.csv` (repo root); before 2026-11-13, `metric
 - **What:** the attorney's rules moved from `knowledge/cartas-de-suporte.md` (Portuguese, separate repo) into `skill/references/rules.md`, translated to English. `tests/context.txt` removed; the test-reminder hook watches `skill/references/`.
 - **Why:** a rule change now goes through the gate like any other skill change; the skill no longer depends on a file outside the repo (Roadmap, Level 2, step zero).
 - **Tests:** 32/32 checks in 4 cases (`workspace/run-20261119-180753`). Baseline without the skill: 19/32.
+- **New checks (same day):** rules 6, 9, 10, 11 and chronological order (friend 8–10, new case `short-relationship-mother-no-english`); coverage table in the README. 40/41 (`workspace/run-20261119-212305`), without the skill 27/41, $2.50 at list price. The one failure, short 2: the skill asks about the engagement in a two-month relationship (rule 6 vs rule 9).
 
 ## v1 (2026-11-13)
 
