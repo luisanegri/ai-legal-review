@@ -92,6 +92,17 @@ known them" only makes sense for friends and acquaintances.
    city). Not every letter has to repeat everything: each person tells what
    they lived, and together the letters complete the timeline.
 
+   **Rule 9 comes first.** When the couple's relationship is short (for
+   example, they met in August and married in October, per the notes), there
+   is no dating period or engagement for the writer to describe: don't ask
+   about them, not even how the writer heard about the proposal. Ask only
+   for the wedding (date and city) and what came after.
+
+   "Short" is about the couple, not about the writer. If the couple had
+   been together for a long time but the writer met one of them only a few
+   months before the wedding, that gap needs explaining: point it out and
+   ask why they met only then and how long the couple had been dating.
+
 7. **Current contact:** one paragraph saying whether the writer is still in
    touch, how (video, call, message) and how often, and when they last saw
    the couple in person. If the couple is outside the US, be careful with
