@@ -1,0 +1,7 @@
+Flight booking confirmation (uploaded by the client: "Cancun trip")  [made-up test data]
+
+Booking ref: K7QXRP
+Passengers: Daniel Reed, Camila Duarte, Thomas Reed, Sarah Reed
+Outbound: 09/05/2024  MCO -> CUN
+Return:   09/12/2024  CUN -> MCO
+Hotel: Playa Azul Resort, Cancun, 09/05/2024 - 09/12/2024 (2 rooms)

@@ -1,0 +1,9 @@
+MyCase documents — case "Reed, Daniel - I-130/I-485" (folder / file name → local copy in files/)
+
+Interview / Important Dates and Information → important-dates.txt
+Letters of Support / Letter of Support from Thomas Reed → letter-tom.txt
+USCIS Notices / I-94 travel history - Camila → i94-travel-history.txt
+Evidence / Trips / Cancun booking → flight-bookings.txt
+Evidence / Messages / WhatsApp screenshots → message-screenshots.txt
+Financial / 2025 tax return → tax-return-2025-summary.txt
+Case notes (list_case_notes) → case-notes.txt

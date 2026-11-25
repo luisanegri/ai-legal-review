@@ -262,6 +262,8 @@ pieces of evidence. So every date and place in the letter is checked against:
 | Source | What to check |
 |---|---|
 | **MyCase notes** (alignment meeting, consultation) | Milestone dates (met, dating, engagement, wedding), trips, who was there |
+| **Important Dates and Information** | The couple's dates and address; a blank field is a question for the couple |
+| **Forms I-130 and I-130A** | Full names, wedding date and city, address history, both spouses' parents |
 | **Immigration history** (notes, I-94, approval notices) | Whether the fact was possible: was the person in the country on that date? |
 | **Photographic evidence** | Date and city of each caption × what the letter says |
 | **Message evidence** (message screenshots) | Dates of conversations the letter mentions: "he texted me when…", calls, trip plans |
