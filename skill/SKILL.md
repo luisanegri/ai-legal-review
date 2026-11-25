@@ -175,10 +175,24 @@ This is the mistake that slips through most, because nobody checks sentence
 by sentence. Do the comparison systematically, against every other letter in
 the case (the originals and the COMMENTED versions):
 
-1. Split the letter into sentences. If it is not in English, translate each
-   sentence into English the way a translator would, literally.
-2. Compare each sentence with each sentence of the other letters. Look for
-   three things:
+1. **Run the script first.** Save each letter as plain text in English in
+   the scratchpad (a letter in another language: translate each sentence
+   literally, the way a translator would). Only letters from **other
+   signers** go in: an earlier version of the same letter repeats everything.
+   Then run:
+
+   ```
+   python3 scripts/repeated_sentences.py <this-letter.txt> <other-letter.txt> [...]
+   ```
+
+   It lists each pair that shares 5+ words in a row or a very similar word
+   sequence, skipping the perjury declaration and short lines. Read every
+   pair: drop the ones that share only the couple's names or a date, keep the
+   rest. The script does not see a shared **structure** with other words, so
+   step 2 is still needed. If you can't run commands, do step 2 by hand for
+   all three things, same words included.
+2. Compare each sentence with each sentence of the other letters, for what
+   the script can't catch. Look for three things:
    - **same words** ("witnessed the love and support");
    - **same structure**, even with other words. The "function" sentences are
      the most dangerous, because every letter has one: the introduction ("I
@@ -240,6 +254,9 @@ After the user says yes:
   `spaceBelow` of 12 pt on the whole document and 0 on the address lines
   (except the last), with `writeControl.requiredRevisionId` from the read.
 - Check with Drive `read_file_content` (`includeComments: true`).
+- Save that text in the scratchpad and run `scripts/repeated_sentences.py`
+  against the case's other letters (step 3, rule 8): the placeholders and
+  wording you just added can repeat another letter.
 
 Docs must be connected with the **same account as Drive**, the one that owns
 the file. If the Docs tools ask for authentication, ask the user to run `/mcp`
@@ -302,9 +319,10 @@ mistakes in the same conversation) don't change the number. If in doubt, ask.
   the read.
 - The user edits the file too. Read it again before each batch with
   positions.
-- After any change, re-read with Drive and compare with the case's other
-  letters: sentences **you** added to two letters are the most common cause
-  of repetition.
+- After any change, re-read with Drive, save the new text in the scratchpad
+  and run `scripts/repeated_sentences.py` again against the case's other
+  letters (step 3, rule 8): sentences **you** added to two letters are the
+  most common cause of repetition.
 
 ## 8. Log the result
 
