@@ -5,6 +5,12 @@ To roll back: `git revert` the change on `main`, or check out the previous tag's
 
 Test history: `metrics/test-history.csv` (repo root); before 2026-11-13, `metrics/legacy/support-letters-tests.csv`.
 
+## v6 (2026-11-25) · on branch `support-letters-split-skill`
+
+- **What:** SKILL.md split, text unchanged. SKILL.md (390 → 103 lines) keeps steps 0, 1, 8 and 9 plus a table saying which stage file to read; steps 2 to 7 moved word for word to `references/review.md` (checked with `diff` against main).
+- **Why:** Quest Log task "Support letters: checar o retorno do cliente e a carta assinada", step 0a. The next stages (client return, signed letter) would push SKILL.md past ~500 lines, and SKILL.md loads in full on every run. Each stage now gets its own file, read only when it applies.
+- **Tests:** 57/57 checks in 7 cases (`workspace/run-20261125-195613`), without the skill 36/57, 2.9 min, $3.22. Same as v5 (56/57, friend 10 unstable). The run keeps only outputs, so whether the model opened `review.md` is inferred from the results, not logged.
+
 ## v5 (2026-11-25) · merged in PR #12
 
 - **What:** SKILL.md step 2 names the three sources from the rules' table it did not mention (I-94 travel history and USCIS notices, tickets and bookings, message screenshots), each opened only when the letter has a fact it can check, with where to look in MyCase. The review ends with a "Sources checked" line (read / not found / not needed). rules.md's table now also lists Important Dates and the I-130/I-130A. New case `brother-trip-contradicts-travel-records`.
