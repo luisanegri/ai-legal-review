@@ -1,0 +1,8 @@
+I-94 Travel History — CAMILA DUARTE (DOB 1994, Brazil)  [made-up test data]
+
+#  Date        Type       Location
+1  02/10/2023  Arrival    MCO (Orlando)   Class of admission: B2
+2  08/01/2023  Departure  MCO (Orlando)
+3  10/15/2023  Arrival    MCO (Orlando)   Class of admission: B2
+4  09/05/2024  Departure  MCO (Orlando)
+5  09/12/2024  Arrival    MCO (Orlando)   Class of admission: B2

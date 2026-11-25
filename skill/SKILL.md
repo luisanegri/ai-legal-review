@@ -83,6 +83,21 @@ review, report what matches, what contradicts and the captions with errors.
 The forms are usually multi-page PDFs: read only the pages with names, the
 marriage and the parents (I-130 pages 1 to 6; I-130A pages 1 and 2).
 
+**Three more sources, only when the letter needs them.** The rules' table
+also lists these. They are scattered or large, so open each one only when the
+letter has a fact it can check:
+
+| The letter mentions… | Read | Where in MyCase |
+|---|---|---|
+| A meeting, trip or event that depends on someone being in the US (a first meeting, a holiday together, a visit) | **Immigration history**: I-94 travel history, USCIS notices | Folder **USCIS Notices**; search the documents for "I-94" |
+| A trip with a date or a route | **Tickets and bookings** | Search for "booking", "ticket", "itinerary", "boarding" or the destination |
+| A message, call or video ("he texted me when…") | **Message screenshots** | Search for "messages", "WhatsApp", "screenshots"; the notes say if they were requested |
+
+The immigration history sets the outer limits: nothing in the US can happen
+before the beneficiary's first entry or while they were outside the country.
+Not finding one of these files is not a problem: say so in "Sources checked"
+(step 4).
+
 ## 3. Review
 
 Follow the rules' checklist ("Check before sending" and the numbered
@@ -219,6 +234,10 @@ Format:
    the letter's passage in quotes.
 4. **Suggested placeholders**, in the writer's language.
 5. **Her decisions**, if any (for example, including the maiden name).
+6. **Sources checked**: one line with the sources read, and those not found
+   or not needed (for example: "Notes, Important Dates, I-130, photos, I-94;
+   no booking in MyCase; messages not needed"). This is how she knows what
+   the review did not look at.
 
 When suggesting changes, remember:
 

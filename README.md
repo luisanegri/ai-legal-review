@@ -10,7 +10,7 @@ the tests cover them).
 - `skill/`: the skill. `SKILL.md` has the steps; `references/rules.md` has
   the attorney's rules. Installed with a symlink:
   `~/.claude/skills/revisar-carta-de-suporte -> skill/`.
-- `tests/`: 5 cases with **made-up** data, in the shared format
+- `tests/`: 7 cases with **made-up** data, in the shared format
   (`prompt.md`, `files/`, `checks.md`; see the repo README).
 - `metrics/`: `reviews.jsonl` (one line per real review, problem types only,
   no client data) and `report.py`. Test history: `metrics/test-history.csv` at
@@ -26,7 +26,7 @@ can break without anyone noticing. Update this table when a rule or a check
 changes. Cases: **friend** = `friend-who-introduced-consular`, **local** =
 `local-mother-signed-letter`, **mother** = `mother-in-portuguese-repeated-sentences`,
 **short** = `short-relationship-mother-no-english`, **client** =
-`client-return-unnatural-english`.
+`client-return-unnatural-english`, **brother** = `brother-trip-contradicts-travel-records`.
 
 | Rule | Tested? | Case · check |
 |---|---|---|
@@ -45,6 +45,9 @@ changes. Cases: **friend** = `friend-who-introduced-consular`, **local** =
 | 11. Name the places | ✅ | friend 9 |
 | Chronological order | ✅ | short 1 |
 | Cross-check dates with photos and forms | ✅ | local 6, 9, 10; mother 4 |
+| Cross-check with I-94 history, bookings and message screenshots | ✅ | brother 1–3 |
+| A fact with no evidence is not a problem | ✅ | brother 5 |
+| Review lists the sources it checked | ✅ | brother 6 |
 | Placeholders in the letter's language; suggestions as examples | ✅ | mother 1, short 6, friend 5 |
 | Keep the signer's words when fixing English | ✅ | client 1–5 |
 | "Letter of Support" in the Subject, never "Affidavit" | ❌ later | — |
