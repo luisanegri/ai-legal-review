@@ -5,7 +5,7 @@ To roll back: `git revert` the change on `main`, or check out the previous tag's
 
 Test history: `metrics/test-history.csv` (repo root); before 2026-11-13, `metrics/legacy/support-letters-tests.csv`.
 
-## v5 (2026-11-25) · on branch `support-letters-evidence-sources`
+## v5 (2026-11-25) · merged in PR #12
 
 - **What:** SKILL.md step 2 names the three sources from the rules' table it did not mention (I-94 travel history and USCIS notices, tickets and bookings, message screenshots), each opened only when the letter has a fact it can check, with where to look in MyCase. The review ends with a "Sources checked" line (read / not found / not needed). rules.md's table now also lists Important Dates and the I-130/I-130A. New case `brother-trip-contradicts-travel-records`.
 - **Why:** Quest Log task "Improve the Support Letter skill", part 2 (which evidence does the skill really check?). Audit: the rules list 8 sources, step 2 named 6, and the 3 missing ones had no test.
