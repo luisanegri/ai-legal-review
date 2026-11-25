@@ -5,7 +5,7 @@ To roll back: `git revert` the change on `main`, or check out the previous tag's
 
 Test history: `metrics/test-history.csv` (repo root); before 2026-11-13, `metrics/legacy/support-letters-tests.csv`.
 
-## v4 (2026-11-24) · on branch `support-letters-repeated-sentences`
+## v4 (2026-11-24) · merged in PR #11
 
 - **What:** `skill/scripts/repeated_sentences.py` compares every sentence of the letter with every sentence of the case's other letters (5+ words in a row, or difflib ratio ≥ 0.6; perjury declaration and lines under 5 words skipped). Rule 8 in SKILL.md runs it first; the model filters the pairs and still checks shared structure by hand. Run again after creating the COMMENTED (step 5) and after every change (step 7). Unit tests in `tests/unit/` (9, free).
 - **Why:** rule 8 is where the skill fails most in real use (2 missed, 2 created by the review itself, `metrics/report.py`). Comparing all pairs is mechanical, so code does it exactly; judgment stays with the model. First item of Quest Log task "Improve the Support Letter skill" (part 1, scripted steps).
