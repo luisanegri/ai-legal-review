@@ -7,8 +7,11 @@ the tests cover them).
 
 ## Folders
 
-- `skill/`: the skill. `SKILL.md` has the steps; `references/rules.md` has
-  the attorney's rules. Installed with a symlink:
+- `skill/`: the skill. `SKILL.md` is a short index (steps 0, 1, 8, 9 and a
+  table saying which stage file to read); `references/review.md` has the
+  review (steps 2 to 7); `references/rules.md` has the attorney's rules.
+  New stages (client return, signed letter) get their own file in
+  `references/`, so `SKILL.md` stays short. Installed with a symlink:
   `~/.claude/skills/revisar-carta-de-suporte -> skill/`.
 - `tests/`: 7 cases with **made-up** data, in the shared format
   (`prompt.md`, `files/`, `checks.md`; see the repo README).
