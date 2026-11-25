@@ -5,7 +5,7 @@ To roll back: `git revert` the change on `main`, or check out the previous tag's
 
 Test history: `metrics/test-history.csv` (repo root); before 2026-11-13, `metrics/legacy/support-letters-tests.csv`.
 
-## v6 (2026-11-25) · on branch `support-letters-split-skill`
+## v6 (2026-11-25) · merged in PR #14
 
 - **What:** SKILL.md split, text unchanged. SKILL.md (390 → 103 lines) keeps steps 0, 1, 8 and 9 plus a table saying which stage file to read; steps 2 to 7 moved word for word to `references/review.md` (checked with `diff` against main).
 - **Why:** Quest Log task "Support letters: checar o retorno do cliente e a carta assinada", step 0a. The next stages (client return, signed letter) would push SKILL.md past ~500 lines, and SKILL.md loads in full on every run. Each stage now gets its own file, read only when it applies.
