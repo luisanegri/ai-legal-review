@@ -80,7 +80,7 @@ def cell(text):
 
 def main(argv):
     if len(argv) < 3:
-        print(__doc__.strip(), file=sys.stderr)
+        print((__doc__ or "").strip(), file=sys.stderr)  # __doc__ is None under python -OO
         return 2
     letter = Path(argv[1])
     others = {Path(p).name: Path(p).read_text(encoding="utf-8") for p in argv[2:]}
