@@ -233,6 +233,7 @@ After the user says yes:
 - Save that text in the scratchpad and run `scripts/repeated_sentences.py`
   against the case's other letters (step 3, rule 8): the placeholders and
   wording you just added can repeat another letter.
+- Export the .docx to `~/Downloads` ("Sent versions" in `SKILL.md`).
 
 Docs must be connected with the **same account as Drive**, the one that owns
 the file. If the Docs tools ask for authentication, ask the user to run `/mcp`
@@ -273,8 +274,11 @@ phase (table "File names" in the rules):
 
   **Compare the return with the version that actually went to the client**,
   not with the Google Doc. The attorney sometimes edits the COMMENTED in Word
-  and sends that file, so the Google Doc can be out of date. Ask the user
-  which file went out if it isn't clear. Comments on the Google Doc are
+  and sends that file, so the Google Doc can be out of date. The copy in
+  `Cartas de suporte - Enviadas` is the one that went out ("Sent versions" in
+  `SKILL.md`); a difference that exists only between the Doc and that copy is
+  not the client's change. Ask the user which file went out only if the
+  folder has none. Comments on the Google Doc are
   internal and never reach the client: a comment the attorney did not turn
   into a red field in the version she sent means she decided to keep that
   sentence. Don't say the signer "didn't answer" it, and don't raise it
@@ -299,4 +303,7 @@ mistakes in the same conversation) don't change the number. If in doubt, ask.
   and run `scripts/repeated_sentences.py` again against the case's other
   letters (step 3, rule 8): sentences **you** added to two letters are the
   most common cause of repetition.
+- After each rename to a new version, export the .docx to `~/Downloads`
+  ("Sent versions" in `SKILL.md`). When the user says it went out, record it
+  there.
 
