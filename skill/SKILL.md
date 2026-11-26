@@ -43,6 +43,10 @@ user about the difference.
   `textutil -convert txt -stdout`.
 - If the user pastes the letter or gives a file, use that and skip MyCase for
   the letter, but still gather the context in step 2 if the case is in MyCase.
+- **A letter that came back** (the client returned it, or it came back
+  signed): first find the version that went out, in "Sent versions" below.
+  Compare with that copy, not with the Google Doc, and don't ask the user
+  which file went out when the folder has it.
 
 Client files stay only in the scratchpad. No client data in a repository, the
 rules or memory.
@@ -55,6 +59,44 @@ loaded. Read it in full now, then come back here for steps 8 and 9.
 | Situation | Read |
 |---|---|
 | Reviewing a letter, the first time or a later version (steps 2 to 7) | `references/review.md` |
+
+## Sent versions
+
+Each round is a new session, so the record of what went out lives in Drive,
+not in the conversation. One folder, created by the skill (the Drive
+connector only sees files it created): **`Cartas de suporte - Enviadas`**.
+Find it with `search_files` (`title = 'Cartas de suporte - Enviadas'` and
+the folder mimeType); create it with `create_file` only if the search comes
+back empty.
+
+**Export after every version.** Right after creating or renaming the Doc
+(steps 5 and 7), export it: `download_file_content` with `exportMimeType`
+`application/vnd.openxmlformats-officedocument.wordprocessingml.document`,
+decode the base64 into `~/Downloads/<exact version name>.docx`. That file is
+the one for WhatsApp and the MyCase upload, so nobody downloads and renames by
+hand. Tell the user where it is.
+
+**Record when it goes out.** When the user says it was sent ("enviei",
+"mandei", "a Dra. mandou"):
+
+1. Take the file that actually went out: the export above, or the file the
+   user gives (the Dra. sometimes edits in Word and sends hers). If unsure
+   which one, ask once.
+2. Upload it to the folder with `create_file`: `parentId` = the folder,
+   `contentMimeType` = the .docx type, `disableConversionToGoogleType: true`,
+   `base64Content` = `sha256:<shasum -a 256 of the file>:<its absolute path>`.
+   Title: `<exact version name> - sent <YYYY-MM-DD>`.
+3. `update_file` on the copy: `description` = to whom and how (`Sent to
+   <client> by email` / `portal` / `WhatsApp`; `Working Doc: <Doc file
+   ID>`), and `readOnly: true`, so the copy never changes.
+4. Confirm in one line: name, date, recipient.
+
+**Find it again.** For "a carta da X voltou": `search_files` inside the
+folder (`parentId`) with `title contains '<signer's name>'` (or the family
+name), `orderBy: createdTime desc`. The newest is the version to compare
+with; read it with `download_file_content` (no export type: a .docx comes
+as-is, save it and run `textutil`). The description gives the working Doc's
+ID. Ask only if nothing matches, or if two signers match the name.
 
 ## 8. Log the result
 

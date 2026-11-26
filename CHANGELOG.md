@@ -5,6 +5,13 @@ To roll back: `git revert` the change on `main`, or check out the previous tag's
 
 Test history: `metrics/test-history.csv` (repo root); before 2026-11-13, `metrics/legacy/support-letters-tests.csv`.
 
+## v7 (2026-11-25) · on branch `support-letters-sent-version`
+
+- **What:** new "Sent versions" section in SKILL.md. After every version (steps 5 and 7) the skill exports the Doc as `.docx` with the exact version name to `~/Downloads`. When the user says it went out, it uploads the file that actually went out (the export, or the Dra.'s Word file) to the Drive folder `Cartas de suporte - Enviadas`, titled `<version> - sent <date>`, with the recipient and the working Doc's ID in the description, locked read-only. In a new session, step 1 finds the newest sent copy for that signer and compares the return with it. It asks only when nothing matches. review.md steps 5 and 7 point to it. New case `client-return-finds-sent-version`.
+- **Why:** Quest Log task "Support letters: checar o retorno do cliente e a carta assinada", step 0b. Each round is a new session, and the version that went out was lost (task 84). The folder is created by the skill because the Drive connector only sees files it created.
+- **Limit:** the test hands over the folder search as a file, so it checks the choice (newest copy, right signer, Doc out of date), not the Drive calls. Without the skill the model also picks the right copy (checks 1–3 pass). It fails on the version name and on asking for a signature. The export, upload and lock need a real round.
+- **Tests:** 65/65 checks in 8 cases (`workspace/run-20261125-203014`), without the skill 42/65, 3.0 min, $3.80. The first run (`run-20261125-202648`, 64/65) failed new check 5. The check was wrong: rule 7 asks when the writer last saw the couple, and the skill asked exactly that. Check fixed.
+
 ## v6 (2026-11-25) · merged in PR #14
 
 - **What:** SKILL.md split, text unchanged. SKILL.md (390 → 103 lines) keeps steps 0, 1, 8 and 9 plus a table saying which stage file to read; steps 2 to 7 moved word for word to `references/review.md` (checked with `diff` against main).

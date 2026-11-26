@@ -1,0 +1,14 @@
+search_files: parentId = <Cartas de suporte - Enviadas>, title contains 'Costa', orderBy createdTime desc
+
+1. title: Lima, Ana - Letter of Support from Marta Costa COMMENTED v2 - sent 2026-11-10
+   createdTime: 2026-11-10T18:02:11Z
+   description: Sent to Ana Lima by email. Working Doc: 1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789
+   file: sent-marta-commented-v2.txt
+2. title: Lima, Ana - Letter of Support from Marta Costa COMMENTED - sent 2026-11-03
+   createdTime: 2026-11-03T16:40:52Z
+   description: Sent to Ana Lima by email. Working Doc: 1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789
+   file: sent-marta-commented-v1.txt
+3. title: Lima, Ana - Letter of Support from Paulo Costa Lima COMMENTED - sent 2026-11-05
+   createdTime: 2026-11-05T15:12:30Z
+   description: Sent to Ana Lima by email. Working Doc: 1ZyXwVuTsRqPoNmLkJiHgFeDcBa9876543210
+   file: sent-paulo-commented-v1.txt

@@ -111,4 +111,4 @@ and the MyCase upload (one click each).
 Pick one, then add it as a single line under Level 2 in `ROADMAP.md`:
 
 - [ ] Fill in the blanks above (times, who does what), from the next 2–3 letters.
-- [ ] Section 3: the export step in the skill (step 5 and 7), with a test.
+- [x] Section 3: the export step in the skill (step 5 and 7), with a test. Done in v7 ("Sent versions" in SKILL.md).
