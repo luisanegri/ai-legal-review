@@ -5,6 +5,13 @@ To roll back: `git revert` the change on `main`, or check out the previous tag's
 
 Test history: `metrics/test-history.csv` (repo root); before 2026-11-13, `metrics/legacy/support-letters-tests.csv`.
 
+## v8 (in progress) · branch `support-letters-compare-return`
+
+- **What (step 1):** `skill/scripts/compare_return.py SENT.docx RETURNED.docx [--json]` compares the letter the client returned with the version sent. It lists (a) changes outside the red fields, with context, and (b) each red field as filled / left as sent / erased / partly filled, with the answer. Red runs in SENT (any red shade; the skill uses #cc0000) are the fields; RETURNED is read as plain text, because the client may type in black and Word re-splits runs. Character diff (difflib); the black text around each field anchors the answer; a diff block that mixes a field and its neighbouring black text is split at the field edge, so a comma changed right after a field is still reported.
+- **Why:** Quest Log task "Support letters: checar o retorno do cliente e a carta assinada", step 1. Not wired into SKILL.md yet (step 2, `references/client-return.md`).
+- **Limit:** paragraphs only (no tables, headers or footnotes). Text typed right next to a field counts as part of the answer. A change Word makes on its own (straight → curly quotes) shows as a change outside the fields.
+- **Tests:** unit 23/23 (14 new, made-up letters built by `tests/unit/fixtures/make_letters.py`). No `./run-tests` run: SKILL.md is unchanged.
+
 ## v7 (2026-11-25) · merged in PR #15
 
 - **What:** new "Sent versions" section in SKILL.md. After every version (steps 5 and 7) the skill exports the Doc as `.docx` with the exact version name to `~/Downloads`. When the user says it went out, it uploads the file that actually went out (the export, or the Dra.'s Word file) to the Drive folder `Cartas de suporte - Enviadas`, titled `<version> - sent <date>`, with the recipient and the working Doc's ID in the description, locked read-only. In a new session, step 1 finds the newest sent copy for that signer and compares the return with it. It asks only when nothing matches. review.md steps 5 and 7 point to it. New case `client-return-finds-sent-version`.
