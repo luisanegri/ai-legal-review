@@ -162,8 +162,17 @@ def compare(sent_pieces, returned):
         else:
             outside.append({"i1": i1, "i2": i2, "j1": j1, "j2": j2})
 
+    def widen(text, i, j):  # 'rch' → 'March': grow to whole words
+        while i > 0 and text[i - 1].isalnum() and (i == j or text[i].isalnum()):
+            i -= 1
+        while j < len(text) and text[j].isalnum() and (i == j or text[j - 1].isalnum()):
+            j += 1
+        return i, j
+
     changes = []
     for c in outside:
+        c["i1"], c["i2"] = widen(sent, c["i1"], c["i2"])
+        c["j1"], c["j2"] = widen(returned, c["j1"], c["j2"])
         a0, a1 = max(0, c["i1"] - CONTEXT), min(len(sent), c["i2"] + CONTEXT)
         b0, b1 = max(0, c["j1"] - CONTEXT), min(len(returned), c["j2"] + CONTEXT)
         changes.append({

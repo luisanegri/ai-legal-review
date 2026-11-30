@@ -59,6 +59,7 @@ loaded. Read it in full now, then come back here for steps 8 and 9.
 | Situation | Read |
 |---|---|
 | Reviewing a letter, the first time or a later version (steps 2 to 7) | `references/review.md` |
+| The client returned the letter with the red fields filled in | `references/client-return.md` (it points to the parts of `review.md` it uses) |
 
 ## Sent versions
 

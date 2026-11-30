@@ -82,6 +82,12 @@ class Text(unittest.TestCase):
         self.assertEqual(len(result["changes_outside_fields"]), 1)
         self.assertEqual(statuses(result), [("filled", "2018")])
 
+    def test_changes_are_shown_as_whole_words(self):
+        sent = [("fixed", "They moved in March 2025. "), ("field", "[ADD_X]")]
+        result = cr.compare(sent, "They moved in May 2025. Yes.")
+        changes = result["changes_outside_fields"]
+        self.assertEqual([(c["sent"], c["returned"]) for c in changes], [("March", "May")])
+
     def test_character_right_before_field_changed(self):
         result = cr.compare(self.SENT, "We met in:2018. They are kind.")
         changes = result["changes_outside_fields"]
