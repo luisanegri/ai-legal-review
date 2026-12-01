@@ -101,7 +101,11 @@ class Text(unittest.TestCase):
     def test_answer_resembling_the_placeholder(self):
         result = cr.compare(self.SENT, "We met in [YEAR UNSURE]. They are kind.")
         self.assertEqual(result["changes_outside_fields"], [])
-        self.assertEqual(statuses(result)[0][1], "[YEAR UNSURE]")
+        self.assertEqual(statuses(result), [("filled", "[YEAR UNSURE]")])
+
+    def test_answer_with_brackets_is_filled(self):
+        result = cr.compare(self.SENT, "We met in June 2019 [approx.]. They are kind.")
+        self.assertEqual(statuses(result), [("filled", "June 2019 [approx.]")])
 
     def test_dark_red_counts_as_red(self):
         from docx import Document
@@ -110,6 +114,129 @@ class Text(unittest.TestCase):
         run = doc.add_paragraph().add_run("[ADD_X]")
         run.font.color.rgb = RGBColor(0xCC, 0x00, 0x00)
         self.assertTrue(cr.is_red(run))
+
+
+def pairs(result):
+    return [(c["sent"], c["returned"]) for c in result["changes_outside_fields"]]
+
+
+class Alignment(unittest.TestCase):
+    """Black text edited right next to a field, or between two fields."""
+
+    def test_punctuation_deleted_after_a_field(self):
+        sent = [("fixed", "We met in "), ("field", "[ADD_YEAR]"), ("fixed", ". Done.")]
+        result = cr.compare(sent, "We met in 2018 Done.")
+        self.assertEqual(statuses(result), [("filled", "2018")])
+        self.assertEqual(pairs(result), [(".", "")])
+
+    def test_black_text_edited_between_two_close_fields(self):
+        sent = [("fixed", "In "), ("field", "[X]"), ("fixed", ", in "),
+                ("field", "[Y]"), ("fixed", " we went.")]
+        result = cr.compare(sent, "On 2019, at Rio we went.")
+        self.assertEqual(statuses(result), [("filled", "2019"), ("filled", "Rio")])
+        self.assertEqual(pairs(result), [("In", "On"), ("in", "at")])
+
+    def test_black_edit_near_a_field_is_reported(self):
+        sent = [("fixed", "Born in Rio "), ("field", "[CITY]"), ("fixed", " area")]
+        result = cr.compare(sent, "Born in Rio, Niteroi area")
+        self.assertEqual(statuses(result), [("filled", "Niteroi")])
+        self.assertEqual(pairs(result), [("", ",")])
+
+    def test_edits_on_both_sides_of_a_field_stay_separate(self):
+        sent = [("fixed", "I am a "), ("field", "[JOB]"), ("fixed", " in a city.")]
+        result = cr.compare(sent, "I am the cook in the city.")
+        self.assertEqual(statuses(result), [("filled", "cook")])
+        self.assertEqual(pairs(result), [("a", "the"), ("a", "the")])
+
+
+class WholeWords(unittest.TestCase):
+    """Widen only when an edit cuts through a word."""
+    SENT = [("fixed", "We met in "), ("field", "[ADD_YEAR]"),
+            ("fixed", ". They are very kind people.\nSee you in Rio soon.")]
+    BASE = "We met in 2018. They are very kind people.\nSee you in Rio soon."
+
+    def check(self, returned, expected):
+        result = cr.compare(self.SENT, returned)
+        self.assertEqual(statuses(result), [("filled", "2018")])
+        self.assertEqual(pairs(result), expected)
+
+    def test_word_deleted(self):
+        self.check(self.BASE.replace(" very", ""), [(" very", "")])
+
+    def test_words_added(self):
+        self.check(self.BASE.replace("kind", "kind and good"), [("", " and good")])
+
+    def test_comma_added(self):
+        self.check(self.BASE.replace("Rio", "Rio,"), [("", ",")])
+
+    def test_paragraph_deleted(self):
+        self.check(self.BASE.split("\n")[0], [("\nSee you in Rio soon.", "")])
+
+    def test_letter_added_to_a_word(self):
+        self.check(self.BASE.replace("people", "peoples"), [("people", "peoples")])
+
+
+W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+
+
+def raw_docx(path, body_xml):
+    """A .docx whose single paragraph is the given w:p inner XML."""
+    from docx import Document
+    from lxml import etree
+    doc = Document()
+    p = doc.add_paragraph()._p
+    for el in etree.fromstring(f'<x xmlns:w="{W}">{body_xml}</x>'):
+        p.append(el)
+    doc.save(path)
+    return path
+
+
+def r(text, red=False):
+    color = '<w:rPr><w:color w:val="FF0000"/></w:rPr>' if red else ""
+    return f'<w:r>{color}<w:t xml:space="preserve">{text}</w:t></w:r>'
+
+
+def deleted(text):
+    return (f'<w:del w:id="1" w:author="A"><w:r>'
+            f'<w:delText xml:space="preserve">{text}</w:delText></w:r></w:del>')
+
+
+def inserted(text):
+    return f'<w:ins w:id="2" w:author="A">{r(text)}</w:ins>'
+
+
+class WordMarkup(unittest.TestCase):
+    """Tracked changes and hyperlinks."""
+
+    def setUp(self):
+        import tempfile
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def test_tracked_changes_read_as_accepted(self):
+        sent = raw_docx(self.tmp / "s.docx", r("We met in ") + r("[ADD_YEAR]", red=True) + r(". Bye."))
+        ret = raw_docx(self.tmp / "r.docx", r("We met in ") + deleted("[ADD_YEAR]")
+                       + inserted("2018") + r(". Bye") + deleted(".") + inserted("!"))
+        result = cr.compare_files(sent, ret)
+        self.assertEqual(statuses(result), [("filled", "2018")])
+        self.assertEqual(pairs(result), [(".", "!")])
+        self.assertTrue(result["tracked_changes"])
+
+    def test_report_warns_about_tracked_changes(self):
+        result = run("returned_ok_black.docx")
+        self.assertNotIn("Tracked changes", cr.report(result))
+        result["tracked_changes"] = True
+        self.assertIn("Tracked changes", cr.report(result))
+
+    def test_no_tracked_changes_flag_on_plain_file(self):
+        self.assertFalse(run("returned_ok_black.docx")["tracked_changes"])
+
+    def test_hyperlink_text_is_read_on_both_sides(self):
+        link = (f'<w:hyperlink w:anchor="x">{r("ana@example.com")}'
+                f'{r("[ADD_PHONE]", red=True)}</w:hyperlink>')
+        sent = raw_docx(self.tmp / "s.docx", r("Write to ") + link + r(" anytime."))
+        result = cr.compare_files(sent, sent)
+        self.assertEqual(result["changes_outside_fields"], [])
+        self.assertEqual(statuses(result), [("left as sent", "[ADD_PHONE]")])
 
 
 if __name__ == "__main__":

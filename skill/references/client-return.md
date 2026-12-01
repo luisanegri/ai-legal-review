@@ -34,8 +34,11 @@ It lists:
   returned). The red runs of the sent copy are the fields; the returned file
   is read as plain text, so it works whether the client typed in red or black.
 - **Each red field**, with its status: `filled` (with the answer), `left as
-  sent`, `erased`, or `partly filled` (the brackets are still there next to
+  sent`, `erased`, or `partly filled` (the placeholder is still there next to
   the answer).
+- **Tracked changes found**, when the client edited with Track Changes on.
+  The script reads the letter as if every change were accepted; say so in
+  the summary, since the clean version must have them accepted.
 
 If you can't run commands, or one file is not a .docx (a PDF, a pasted
 text), compare by hand: in the sent text the fields are the parts in
@@ -59,9 +62,10 @@ matters:
 
 **Filled fields.** Read `references/review.md` step 3 and apply it to the
 answers only: month and year for every event, timeline, what was possible,
-contradictions with the case, natural English, and rule 8 (run
-`scripts/repeated_sentences.py` on the whole returned letter against the
-case's other letters, since the answers are new sentences). Check that the
+contradictions with the case, natural English, and rule 8 (save the whole
+returned letter as plain English text in the scratchpad, as in step 3, and
+run `scripts/repeated_sentences.py` on it against the case's other letters,
+since the answers are new sentences). Check that the
 answer actually answers what the field asked (the "how" **and** the "when").
 
 **Fields left as sent, erased or partly filled.** Follow "A field the signer
