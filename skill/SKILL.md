@@ -64,13 +64,26 @@ what exists and only add what's missing. Never overwrite a tracker row.
 If Drive or Sheets isn't connected, say so in one line and go on with the
 review without setup.
 
-1. **Folder.** `search_files` for `title = 'Case - <Client full name>'` and
-   the folder mimeType (the client is the beneficiary in MyCase, the name as
-   in MyCase). Create it with `create_file`
-   (`application/vnd.google-apps.folder`) only if nothing comes back.
-2. **Tracker.** Inside the folder, look for `<Family name>, <Given name> -
-   Letters Tracker`. If missing:
-   - `create_file` a spreadsheet with that title, `parentId` = the folder.
+1. **Letters folder.** `search_files` for `title = 'Case - <Client full
+   name>'` and the folder mimeType (the client is the beneficiary in MyCase,
+   the name as in MyCase). Create it with `create_file`
+   (`application/vnd.google-apps.folder`) only if nothing comes back. It
+   holds the letters' Docs.
+2. **Tracker.** The tracker lives apart from the letters, in the firm's
+   **Controle** folder (`1GLE74Tb8NQcsgOm51qSyQ4RaHPolyl98`), in one
+   subfolder per case. The Drive connector can create inside Controle but
+   can't see what people made there by hand, so:
+   - `search_files` for `title contains '<Family name>, <Given name> -
+     Letters Tracker'` (spreadsheet mimeType). Found → use it.
+   - Nothing found → ask once, with buttons: "Este caso já tem Controle de
+     Cartas?" — **Tem planilha** (paste its link: use it, the Sheets
+     connector edits it by ID; skip to step 3), **Tem pasta, sem planilha**
+     (paste the folder link: create the tracker there), **Não tem, crie
+     tudo** (create the folder `Controle - <Client full name>` with
+     `parentId` = Controle, then the tracker inside it).
+   - To create it: `create_file` a spreadsheet titled `<Family name>,
+     <Given name> - Letters Tracker`, `parentId` = the case's subfolder in
+     Controle.
    - Sheets `copy_sheet_to_another_spreadsheet` from the template
      `13ennsD80deaNNDqt48y-yGNPsI87roLmPA5y7H0zf1I`: **Settings (sheetId
      11) first**, rename it to `Settings`; then Letters (sheetId 12), rename
