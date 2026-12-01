@@ -5,6 +5,13 @@ To roll back: `git revert` the change on `main`, or check out the previous tag's
 
 Test history: `metrics/test-history.csv` (repo root); before 2026-11-13, `metrics/legacy/support-letters-tests.csv`.
 
+## v9 (2026-12-01) · branch support-letters-case-setup
+
+- **What:** new "Case setup" section in SKILL.md, run before the first review of a case: Drive folder `Case - <client>`, a Letters Tracker inside it (tabs copied from the template "AOS Marriage Letters Tracker Template" through the Sheets connector, Settings first; script bound with `automations/letters-tracker/bind.sh`), one tracker row per letter already in MyCase (status `🔍 With us: review`, C written by the skill because `onEdit` only runs on a person's edit), and a Google Doc with the letter exactly as received. review.md step 5 now edits that Doc (`update_doc`) and renames it COMMENTED, instead of creating a new Doc with the changes.
+- **Why:** Quest Log task "Cartas de Suporte: primeira etapa criar Controle de Cartas". Version history of the Doc keeps the original and the commented letter; each case gets its tracker without anyone copying it by hand.
+- **Limits:** the Drive connector can't see or copy the template (only files it created), so tabs are copied one by one and the script is added with clasp (needs a shell and `clasp login` as lnegri@). Test runs have no connectors or shell, so the tests check that the review didn't change, not the setup calls; setup was tested by hand on test sheets (tabs, formulas, bind, date stamp and capitalization on a manual edit).
+- **Tests:** 75/75 checks in 9 cases (`workspace/run-20261201-174834`), without the skill 50/75, 3.8 min, $4.31. Same as v8.
+
 ## v8 (2026-11-30) · merged in PR #16
 
 - **What (step 1):** `skill/scripts/compare_return.py SENT.docx RETURNED.docx [--json]` compares the letter the client returned with the version sent. It lists (a) changes outside the red fields, with context, and (b) each red field as filled / left as sent / erased / partly filled, with the answer. Red runs in SENT (any red shade; the skill uses #cc0000) are the fields; RETURNED is read as plain text, because the client may type in black and Word re-splits runs. Character diff (difflib); the black text around each field anchors the answer; a diff block that mixes a field and its neighbouring black text is split at the field edge, so a comma changed right after a field is still reported.

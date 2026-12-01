@@ -179,8 +179,10 @@ the case (the originals and the COMMENTED versions):
 
 ## 4. Show the review and wait
 
-Show the review in the chat and wait for the user before creating any file.
-The review is the place to discuss; the file goes to the client.
+Show the review in the chat and wait for the user before changing the
+letter's Doc or creating any other file (case setup, which only copies the
+letter as received, is the exception). The review is the place to discuss;
+the file goes to the client.
 
 Format:
 
@@ -216,19 +218,25 @@ When suggesting changes, remember:
 
 After the user says yes:
 
-- Create a Google Doc with Drive `create_file`, `contentMimeType: "text/html"`.
-  Name: `<Family name>, <Given name> - Letter of Support from <signer>
-  COMMENTED`. If a COMMENTED from the same signer already exists, the next
-  round is `COMMENTED v2`, then `v3`.
-- Times New Roman 12. The person's text in black, with the review's changes.
-  Each placeholder in `<span style="color:#cc0000"><b>[...]</b></span>`, in
-  the writer's language, with a hint of what to write ("— e.g., …" or "— por
-  exemplo, …").
+- **Edit the Doc with the original letter** that case setup created
+  (`SKILL.md`, "Case setup"), so its version history keeps the letter as
+  received. Don't create a new Doc. If setup was skipped (Drive not
+  connected), create the original Doc first, as in setup step 4, and then
+  edit it.
+- Apply the review with Docs `update_doc`, using the techniques in step 7:
+  `replaceAllText` for changed or removed sentences, and `insertText` +
+  `updateTextStyle` for each placeholder. The person's text stays black.
+  Each placeholder is red `#cc0000` and bold, in the writer's language, with
+  a hint of what to write ("— e.g., …" or "— por exemplo, …").
 - Date: today's, in normal text.
-- The HTML conversion loses the space between paragraphs. Right after, read
-  the doc with Docs `read_doc` and apply `updateParagraphStyle` with
-  `spaceBelow` of 12 pt on the whole document and 0 on the address lines
-  (except the last), with `writeControl.requiredRevisionId` from the read.
+- Rename it with Drive `update_file` to `<Family name>, <Given name> -
+  Letter of Support from <signer> COMMENTED`. If a COMMENTED from the same
+  signer already exists, the next round is `COMMENTED v2`, then `v3`.
+- Paragraph spacing (setup step 4): the HTML conversion loses the space
+  between paragraphs. Right after creating a Doc from HTML, read it with
+  Docs `read_doc` and apply `updateParagraphStyle` with `spaceBelow` of
+  12 pt on the whole document and 0 on the address lines (except the last),
+  with `writeControl.requiredRevisionId` from the read.
 - Check with Drive `read_file_content` (`includeComments: true`).
 - Save that text in the scratchpad and run `scripts/repeated_sentences.py`
   against the case's other letters (step 3, rule 8): the placeholders and
