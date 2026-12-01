@@ -1,0 +1,16 @@
+What `python3 scripts/compare_return.py sent-paula-commented-v2.docx client-return.docx` printed:
+
+Changes outside the red fields: 2
+  1. sent:     …ive at 88 Cedar Lane, Austin, Texas. I have been Bruna's friend s…
+     returned: …ive at 88 Cedar Lane, Austin, TX. I have been Bruna's friend s…
+     ('Texas' → 'TX')
+  2. sent:     …er] ¶ They moved in together in March 2025, and I helped them paint…
+     returned: …es. ¶ They moved in together in May 2025, and I helped them paint…
+     ('March' → 'May')
+
+Red fields: 3
+  1. [WHAT YOU REMEMBER ABOUT THAT DAY — e.g., how they treated each other]: filled
+     → Daniel brought Bruna a coffee before she even asked, and they spent the whole picnic laughing at each other's stories.
+  2. [DESCRIBE A MOMENT WITH THE COUPLE AFTER THE WEDDING — e.g., a trip or holiday, with month and year]: filled
+     → One weekend the three of us went hiking in Big Bend. Daniel carried Bruna's backpack when her knee started hurting, and that night they cooked dinner for everyone at the campsite.
+  3. [HOW YOU KEEP IN TOUCH TODAY AND HOW OFTEN]: left as sent

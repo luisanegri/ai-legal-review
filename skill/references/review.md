@@ -267,8 +267,8 @@ phase (table "File names" in the rules):
 
 - letter still with fields to complete: `COMMENTED`, `COMMENTED v2`…;
 - letter the client returned filled in (usually arrives as a .docx in
-  `~/Downloads`, with "(Client return)" in the name): read it with
-  `textutil`, review as in step 3, and, after the user says yes, replace the
+  `~/Downloads`, with "(Client return)" in the name): check it as in
+  `references/client-return.md`, and, after the user says yes, replace the
   body of the same Doc with the returned text plus the changes and rename it
   to `REVISED v<next number>`;
 
