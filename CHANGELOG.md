@@ -5,7 +5,7 @@ To roll back: `git revert` the change on `main`, or check out the previous tag's
 
 Test history: `metrics/test-history.csv` (repo root); before 2026-11-13, `metrics/legacy/support-letters-tests.csv`.
 
-## v9 (2026-12-01) · branch support-letters-case-setup
+## v9 (2026-12-01) · merged in PR #17
 
 - **What:** new "Case setup" section in SKILL.md, run before the first review of a case: Drive folder `Case - <client>` for the letters' Docs, a Letters Tracker in the firm's Controle folder (one subfolder per case; the connector can create there but not see hand-made files, so when it finds no tracker it asks once: has spreadsheet / has folder / create all; tabs copied from the template "AOS Marriage Letters Tracker Template" through the Sheets connector, Settings first; script bound with `automations/letters-tracker/bind.sh`), one tracker row per letter already in MyCase (status `🔍 With us: review`, C written by the skill because `onEdit` only runs on a person's edit), and a Google Doc with the letter exactly as received. review.md step 5 now edits that Doc (`update_doc`) and renames it COMMENTED, instead of creating a new Doc with the changes.
 - **Why:** Quest Log task "Cartas de Suporte: primeira etapa criar Controle de Cartas". Version history of the Doc keeps the original and the commented letter; each case gets its tracker without anyone copying it by hand.
