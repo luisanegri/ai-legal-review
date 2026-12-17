@@ -53,6 +53,10 @@ changes. Cases: **friend** = `friend-who-introduced-consular`, **local** =
 `client-return-unnatural-english`, **brother** = `brother-trip-contradicts-travel-records`, **long** =
 `client-return-portuguese-long-sentences`.
 
+Numbered rows are the attorney's 12 rules, in the order she gave them after
+reviewing real cases. The other rows come from the rest of `rules.md`: what
+every letter needs, the structure, the cross-checks and the steps after the review.
+
 | Rule | Tested? | Case · check |
 |---|---|---|
 | Minimum elements (birth, contact, declaration) | ✅ | friend 6 |
