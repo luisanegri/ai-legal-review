@@ -53,26 +53,25 @@ changes. Cases: **friend** = `friend-who-introduced-consular`, **local** =
 `client-return-unnatural-english`, **brother** = `brother-trip-contradicts-travel-records`, **long** =
 `client-return-portuguese-long-sentences`.
 
-Numbered rows are the attorney's 12 rules, in the order she gave them after
-reviewing real cases. The other rows come from the rest of `rules.md`: what
-every letter needs, the structure, the cross-checks and the steps after the review.
+Each row is a rule or a step from `skill/references/rules.md`: some came from
+the attorney's reviews, others from what real use showed.
 
 | Rule | Tested? | Case · check |
 |---|---|---|
 | Minimum elements (birth, contact, declaration) | ✅ | friend 6 |
 | Parent: no "known since birth" | ✅ | local 2, mother 3 |
-| 1. Never say the couple lives abroad | ✅ | friend 2 |
-| 2. Visits after one of them left the US | ✅ | friend 5 |
-| 3. Keep the sentimental sentence, ask for a situation | ✅ | local 4, friend 3 |
-| 4. The sentence makes sense in time | ✅ | friend 3, mother 4 |
-| 5. Who introduced the couple | ✅ | friend 4 |
-| 6. Milestones (dating, engagement, wedding date and city) | ✅ | friend 10, short 5 |
-| 7. Current contact and how often | ✅ | local 5, mother 7 |
-| 8. No sentence repeated across letters (also across languages) | ✅ | mother 5 |
-| 9. Ask only for what the person has to tell | ✅ | short 2, 3, 4 |
-| 10. What they saw, not what they were told | ✅ | friend 8 |
-| 11. Name the places | ✅ | friend 9 |
-| 12. One idea per sentence | ✅ | long 1–6 |
+| Never say the couple lives abroad | ✅ | friend 2 |
+| Visits after one of them left the US | ✅ | friend 5 |
+| Keep the sentimental sentence, ask for a situation | ✅ | local 4, friend 3 |
+| The sentence makes sense in time | ✅ | friend 3, mother 4 |
+| Who introduced the couple | ✅ | friend 4 |
+| Milestones (dating, engagement, wedding date and city) | ✅ | friend 10, short 5 |
+| Current contact and how often | ✅ | local 5, mother 7 |
+| No sentence repeated across letters (also across languages) | ✅ | mother 5 |
+| Ask only for what the person has to tell | ✅ | short 2, 3, 4 |
+| What they saw, not what they were told | ✅ | friend 8 |
+| Name the places | ✅ | friend 9 |
+| One idea per sentence | ✅ | long 1–6 |
 | Chronological order | ✅ | short 1 |
 | Cross-check dates with photos and forms | ✅ | local 6, 9, 10; mother 4 |
 | Cross-check with I-94 history, bookings and message screenshots | ✅ | brother 1–3 |
