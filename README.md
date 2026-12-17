@@ -54,7 +54,9 @@ changes. Cases: **friend** = `friend-who-introduced-consular`, **local** =
 `client-return-portuguese-long-sentences`.
 
 Each row is a rule or a step from `skill/references/rules.md`: some came from
-the attorney's reviews, others from what real use showed.
+the attorney's reviews, others from what real use showed. The skill applies all
+of them. **Tested?** says whether an automated check covers the rule; the last
+three are still checked by a person.
 
 | Rule | Tested? | Case · check |
 |---|---|---|
@@ -79,9 +81,9 @@ the attorney's reviews, others from what real use showed.
 | Review lists the sources it checked | ✅ | brother 6 |
 | Placeholders in the letter's language; suggestions as examples | ✅ | mother 1, short 6, friend 5 |
 | Keep the signer's words when fixing English | ✅ | client 1–5 |
-| "Letter of Support" in the Subject, never "Affidavit" | ❌ later | — |
-| File names (COMMENTED, REVISED, FINAL) | ❌ later | — |
-| Email to the client | ❌ later | — |
+| "Letter of Support" in the Subject, never "Affidavit" | ❌ checked by hand | — |
+| File names (COMMENTED, REVISED, FINAL) | ❌ checked by hand | — |
+| Email to the client | ❌ checked by hand | — |
 
 ## See the statistics
 
