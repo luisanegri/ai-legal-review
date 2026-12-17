@@ -50,7 +50,8 @@ can break without anyone noticing. Update this table when a rule or a check
 changes. Cases: **friend** = `friend-who-introduced-consular`, **local** =
 `local-mother-signed-letter`, **mother** = `mother-in-portuguese-repeated-sentences`,
 **short** = `short-relationship-mother-no-english`, **client** =
-`client-return-unnatural-english`, **brother** = `brother-trip-contradicts-travel-records`.
+`client-return-unnatural-english`, **brother** = `brother-trip-contradicts-travel-records`, **long** =
+`client-return-portuguese-long-sentences`.
 
 | Rule | Tested? | Case · check |
 |---|---|---|
@@ -67,6 +68,7 @@ changes. Cases: **friend** = `friend-who-introduced-consular`, **local** =
 | 9. Ask only for what the person has to tell | ✅ | short 2, 3, 4 |
 | 10. What they saw, not what they were told | ✅ | friend 8 |
 | 11. Name the places | ✅ | friend 9 |
+| 12. One idea per sentence | ✅ | long 1–6 |
 | Chronological order | ✅ | short 1 |
 | Cross-check dates with photos and forms | ✅ | local 6, 9, 10; mother 4 |
 | Cross-check with I-94 history, bookings and message screenshots | ✅ | brother 1–3 |
