@@ -7,7 +7,7 @@
 >
 > It was extracted from a private monorepo, so it's here to be read, not run.
 > The test runner (`run-tests`), the grader and the Google Drive tracker script
-> stayed behind, and paths like `~/private/legal/...` point there.
+> stayed behind, so some paths in the skill point to files that aren't here.
 > All test data is made up. The real-use log keeps only problem types, never
 > client data.
 >
