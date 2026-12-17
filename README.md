@@ -1,5 +1,26 @@
 # Support letters
 
+> **The code behind the case study [AI legal review](#) on Dive Studio.**
+> Every rule the attorney gives becomes a test. Every real review becomes a
+> record. This repo shows both: the skill, its test cases and its metrics, with
+> the full history from the first commit.
+>
+> It was extracted from a private monorepo, so it's here to be read, not run.
+> The test runner (`run-tests`), the grader and the Google Drive tracker script
+> stayed behind, and paths like `~/private/legal/...` point there.
+> All test data is made up. The real-use log keeps only problem types, never
+> client data.
+>
+> **Where to start:**
+> - `skill/references/rules.md`: the attorney's rules. The table below shows
+>   which check covers each one.
+> - `tests/brother-trip-contradicts-travel-records/`: the test case shown on the
+>   evals page, with its input files and pass/fail checks.
+> - `tests/unit/`: unit tests for the parts that run as code, like the
+>   repeated-sentence check.
+> - `CHANGELOG.md`: every version, what changed and what the tests showed.
+> - `metrics/reviews.jsonl`: one line per real review.
+
 Claude Code skill `revisar-carta-de-suporte`: reviews Letters of Support in
 marriage cases, following the attorney's rules in
 `skill/references/rules.md` (moved from the knowledge repo on 2026-11-19, so
@@ -13,8 +34,8 @@ the tests cover them).
   New stages (client return, signed letter) get their own file in
   `references/`, so `SKILL.md` stays short. Installed with a symlink:
   `~/.claude/skills/revisar-carta-de-suporte -> skill/`.
-- `tests/`: 7 cases with **made-up** data, in the shared format
-  (`prompt.md`, `files/`, `checks.md`; see the repo README).
+- `tests/`: 9 cases with **made-up** data, each with `prompt.md`, `files/`
+  and `checks.md`, plus unit tests in `tests/unit/`.
 - `metrics/`: `reviews.jsonl` (one line per real review, problem types only,
   no client data) and `report.py`. Test history: `metrics/test-history.csv` at
   the repo root (runs before 2026-11-13: `metrics/legacy/support-letters-tests.csv`).
